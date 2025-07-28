@@ -1,0 +1,221 @@
+import bcrypt from 'bcryptjs';
+import postgres from 'postgres';
+import { users, notes, quizzes, questions, answers, reviews, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
+
+// This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
+// If false it will just create the tables and not insert any data.
+// If true it will create the tables and insert the data as well.
+const inProduction = false;
+
+const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
+
+async function seedUsers() {
+    await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+
+    await sql`
+    CREATE TABLE IF NOT EXISTS users (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        name VARCHAR(100) NOT NULL,
+        surname VARCHAR(100) NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        course VARCHAR(100) NOT NULL,
+        description TEXT,
+        image_url TEXT
+    );
+    `;
+
+    if(inProduction){ return }
+
+    const insertedUsers = await Promise.all(
+    users.map(async (user) => {
+        //const hashedPassword = await bcrypt.hash(user.password, 10);
+        return sql`
+        INSERT INTO users (id, name, surname, email, password, course, description, image_url)
+        VALUES (
+            ${user.id}, ${user.name}, ${user.surname}, ${user.email},
+            ${user.password}, ${user.course}, ${user.description}, ${user.img}
+        )
+        ON CONFLICT (id) DO NOTHING;
+        `;
+    })
+    );
+
+    return insertedUsers;
+}
+
+async function seedNotes() {
+    await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+
+    await sql`
+    CREATE TABLE IF NOT EXISTS notes (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        subject VARCHAR(100) NOT NULL,
+        title VARCHAR(100) NOT NULL,
+        content TEXT,
+        file_url TEXT NOT NULL
+    );
+    `;
+
+    if(inProduction){ return }
+
+    const insertedNotes = await Promise.all(
+    notes.map((note) => sql`
+        INSERT INTO notes (id, author_id, title, note, file_url)
+        VALUES (${note.id}, ${note.authorId}, ${note.title}, ${note.content}, ${note.fileUrl})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedNotes;
+}
+
+async function seedQuizzes() {
+  await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+
+    await sql`
+    CREATE TABLE IF NOT EXISTS quizzes (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        title VARCHAR(255) NOT NULL,
+        description TEXT NOT NULL
+    );
+    `;
+
+    const insertedQuizzes = await Promise.all(
+    quizzes.map((quiz) => sql`
+        INSERT INTO quizzes (id, author_id, title, description)
+        VALUES (${quiz.id}, ${quiz.authorId}, ${quiz.title}, ${quiz.description})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedQuizzes;
+}
+
+async function seedQuestions() {
+    await sql`
+    CREATE TABLE IF NOT EXISTS questions (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        quizId UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+        text TEXT NOT NULL
+    );
+    `;
+
+    const insertedQuestions = await Promise.all(
+    questions.map((q) => sql`
+        INSERT INTO questions (id, quiz_id, text)
+        VALUES (${q.id}, ${q.quizId}, ${q.text})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedQuestions;
+}
+
+async function seedAnswers() {
+    await sql`
+    CREATE TABLE IF NOT EXISTS answers (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        questionId UUID NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+        text TEXT NOT NULL,
+        correct BOOLEAN NOT NULL DEFAULT false
+    );
+    `;
+
+    const insertedAnswers = await Promise.all(
+    answers.map((a) => sql`
+        INSERT INTO answers (id, question_id, text, correct)
+        VALUES (${a.id}, ${a.questionId}, ${a.text}, ${a.correct})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedAnswers;
+}
+
+async function seedReviews() {
+    await sql`
+    CREATE TABLE IF NOT EXISTS reviews (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        subject TEXT NOT NULL CHECK (subject IN ('docente', 'corso', 'quiz')),
+        rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+        comment TEXT
+    );
+    `;
+
+    const insertedReviews = await Promise.all(
+    reviews.map((r) => sql`
+        INSERT INTO reviews (id, author_id, subject, rating, comment)
+        VALUES (${r.id}, ${r.authorId}, ${r.subject}, ${r.rating}, ${r.comment})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedReviews;
+}
+
+async function seedTutoringOffers() {
+    await sql`
+    CREATE TABLE IF NOT EXISTS tutoring_offers (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        tutorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        course VARCHAR(100) NOT NULL,
+        description TEXT,
+        availability TEXT
+    );
+    `;
+
+    const insertedTutoringOffers = await Promise.all(
+    tutoringOffers.map((o) => sql`
+        INSERT INTO tutoring_offers (id, tutor_id, course, description, availability)
+        VALUES (${o.id}, ${o.tutorId}, ${o.course}, ${o.description}, ${o.availability})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedTutoringOffers;
+}
+
+async function seedTutoringRequests() {
+    await sql`
+    CREATE TABLE IF NOT EXISTS tutoring_requests (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        offerId UUID NOT NULL REFERENCES tutoring_offers(id) ON DELETE CASCADE,
+        studentId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        description TEXT,
+        state TEXT NOT NULL CHECK (state IN ('attesa', 'accettata', 'rifiutata')) DEFAULT 'attesa'
+    );
+    `;
+
+    const insertedTutoringRequests = await Promise.all(
+    tutoringRequests.map((r) => sql`
+        INSERT INTO tutoring_requests (id, offer_id, student_id, description)
+        VALUES (${r.id}, ${r.offerId}, ${r.studentId}, ${r.description})
+        ON CONFLICT (id) DO NOTHING;
+    `)
+    );
+
+    return insertedTutoringRequests;
+}
+
+export async function GET() {
+    try {
+        const result = await sql.begin((sql) => [
+            seedUsers(),
+            seedNotes(),
+            seedQuizzes(),
+            seedQuestions(),
+            seedAnswers(),
+            seedReviews(),
+            seedTutoringOffers(),
+            seedTutoringRequests(),
+        ]);
+
+        return Response.json({ message: 'Database seeded successfully' });
+    } catch (error) {
+        return Response.json({ error }, { status: 500 });
+    }
+}

@@ -1,0 +1,93 @@
+export const users = [
+  {
+    id: '1d9f0a98-b48b-4fc1-b7a2-4a073e22a999',
+    name: 'Luca',
+    surname: 'Rossi',
+    email: 'luca.rossi@studenti.unina.it',
+    password: 'password123',
+    course: 'Ingegneria Informatica',
+    description: 'Appassionato di algoritmi e sicurezza informatica.',
+    img: '/users/luca-rossi.png',
+  },
+  {
+    id: '2a1f8b2e-02d0-4a70-a9f0-b9cd567c1234',
+    name: 'Giulia',
+    surname: 'Verdi',
+    email: 'giulia.verdi@studenti.unina.it',
+    password: 'ciao1234',
+    course: 'Matematica',
+    description: 'Interessata alla didattica e all’insegnamento.',
+    img: '/users/giulia-verdi.png',
+  },
+];
+
+export const notes = [
+  {
+    id: '34e67adf-a113-41f2-b19e-9e1d114ee91e',
+    authorId: users[0].id,
+    title: 'Fondamenti di Informatica',
+    content: 'Appunti presi durante le lezioni del prof. Esposito.',
+    fileUrl: '/files/fondamenti-informatica.pdf',
+  },
+];
+
+export const quizzes = [
+  {
+    id: '7de5b0df-640b-4ac9-89e4-c2b4c9b70552',
+    authorId: users[1].id,
+    title: 'Quiz Algebra Lineare',
+    description: 'Quiz di riepilogo su matrici e determinanti.',
+  },
+];
+
+export const questions = [
+  {
+    id: '3fae5fd2-4051-4453-9e83-bb2ea7fa9871',
+    quizId: quizzes[0].id,
+    text: 'Qual è il determinante della matrice identità 3x3?',
+  },
+];
+
+export const answers = [
+  {
+    id: '90b10d94-0bd6-41e0-9985-3a6d3c79cdef',
+    questionId: questions[0].id,
+    text: '1',
+    correct: true,
+  },
+  {
+    id: 'a122705b-e9c6-4f36-bd3c-4bb2f7f45b3e',
+    questionId: questions[0].id,
+    text: '0',
+    correct: false,
+  },
+];
+
+export const reviews = [
+  {
+    id: 'f3c16b83-7920-4f5f-a8f9-2f24c6c6f403',
+    authorId: users[0].id,
+    subject: 'Prof. Esposito',
+    rating: 5,
+    comment: 'Molto chiaro nelle spiegazioni e disponibile durante gli orari di ricevimento.',
+  },
+];
+
+export const tutoringOffers = [
+  {
+    id: 'b0cb69fe-c7d3-4b9b-96ff-807bb16299e0',
+    tutorId: users[1].id,
+    course: 'Analisi Matematica 1',
+    description: 'Ripetizioni per superare l’orale e scritti con esercizi svolti insieme.',
+    availability: 'Lun-Mer-Ven pomeriggio',
+  },
+];
+
+export const tutoringRequests = [
+  {
+    id: 'dd208dc5-95d1-4c6a-b8b8-1ad1d7388a64',
+    offerId: tutoringOffers[0].id,
+    studentId: users[0].id,
+    description: 'Cerco aiuto specifico per il teorema di Lagrange.',
+  },
+];
