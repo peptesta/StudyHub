@@ -139,7 +139,9 @@ async function seedReviews() {
     await sql`
     CREATE TABLE IF NOT EXISTS reviews (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-        authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        noteId UUID REFERENCES notes(id),
+        quizId UUID REFERENCES quizzes(id),
+        authorId UUID NOT NULL REFERENCES users(id),
         subject TEXT NOT NULL CHECK (subject IN ('docente', 'corso', 'quiz')),
         rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
         comment TEXT

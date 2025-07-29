@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Banner from "@/app/ui/Banner";
+import { urban } from '@/app/ui/fonts';
+import Footer from "@/app/ui/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,12 +27,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Banner />
-        {/* Main content */}
-        {children}
+      <body className={`${urban.className} antialiased`}>
+        <header className="w-full h-full border-t-4 border-t-blue-900 border-b-1 border-b-blue-900 bg-white shadow-md">
+          <Banner />
+        </header>
+        <div className="bg-gray-100">
+          {children}
+        </div>
+        <Footer/>
       </body>
     </html>
   );

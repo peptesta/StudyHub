@@ -2,35 +2,69 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import clsx from 'clsx';
+import { useState } from 'react';
 
-export default function Navbar() {
+export default function Banner() {
+
+  const [ userString, setUserString ] = useState<string>("/user/no_img.png");
+
+  const links = [
+  { href: '/home', label: 'Home' },
+  { href: '/notes', label: 'Notes' },
+  { href: '/quizzes', label: 'Quizzes' },
+  { href: '/tutoring', label: 'Tutoring' },
+  ];
+
+  const pathname = usePathname();
+
   return (
-    <nav className="w-full flex items-center justify-between px-4 py-3 shadow-md bg-white">
+    <div className="md:px-2 bg-white flex items-center justify-between">
       {/* Logo */}
-      <div className="flex items-center gap-2">
-        <Image src="/logo.png" alt="Logo" width={40} height={40} />
-        <span className="text-xl font-bold">StudyHub</span>
+      <div className="flex items-center">
+        <Image
+          src="/logo.png" // cambia con il tuo path/logo
+          alt="StudyHub Logo"
+          width={40}
+          height={40}
+        />
+        <span className="ml-2 text-2xl font-semibold text-gray-800">StudyHub</span>
       </div>
 
-      {/* Navigation Links */}
-      <div className="flex items-center gap-18">
-        <Link href="/home" className="text-sm font-medium hover:text-blue-600">Home</Link>
-        <Link href="/notes" className="text-sm font-medium hover:text-blue-600">Notes</Link>
-        <Link href="/quizzes" className="text-sm font-medium hover:text-blue-600">Quizzes</Link>
-        <Link href="/tutoring" className="text-sm font-medium hover:text-blue-600">Tutoring</Link>
+      {/* Navigation */}
+      <div className="md:flex items-center h-[60px]">
+        {links.map((link) => (
+            <Link
+              href={link.href}
+              key={link.label}
+              className={clsx(
+                            "w-full h-full text-xl text-gray-700 hover:text-white px-4 flex justify-center items-center hover:bg-blue-900 hover:shadow-xl transition",
+                            {
+                              'text-white bg-blue-900 shadow-xl' : pathname === link.href,
+                            },
+                          )}
+              > 
+              {link.label}
+            </Link>
+        ))}
 
-        {/* Profilo */}
-        <Link href="/profile" className="flex items-center gap-6 hover:text-blue-600">
+        {/* Profile */}
+        <Link href="/profile" className="flex justify-center items-center w-full">
           <Image
-            src="/users/default.png"
+            src={userString}
             alt="Profile"
-            width={32}
-            height={32}
+            width={48}
+            height={48}
             className="rounded-full"
           />
-          <span className="text-sm font-medium hidden sm:inline">Profilo</span>
         </Link>
       </div>
-    </nav>
+
+      {/* Mobile menu placeholder */}
+      <div className="md:hidden">
+        {/* Puoi aggiungere qui un menu hamburger se vuoi */}
+      </div>
+    </div>
   );
 }
