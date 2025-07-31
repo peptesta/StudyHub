@@ -26,8 +26,11 @@ export const notes = [
     id: '34e67adf-a113-41f2-b19e-9e1d114ee91e',
     authorId: users[0].id,
     title: 'Fondamenti di Informatica',
-    content: 'Appunti presi durante le lezioni del prof. Esposito.',
-    fileUrl: '/files/fondamenti-informatica.pdf',
+    subject: 'Fisica I',
+    description: 'Appunti presi durante le lezioni del prof. Esposito.',
+    fileurl: '/files/fondamenti-informatica.pdf',
+    rating: 2.3,
+    date: '02-04-2025',
   },
 ];
 
@@ -66,8 +69,8 @@ export const answers = [
 export const reviews = [
   {
     id: 'f3c16b83-7920-4f5f-a8f9-2f24c6c6f403',
+    noteId: notes[0].id,
     authorId: users[0].id,
-    subject: 'Prof. Esposito',
     rating: 5,
     comment: 'Molto chiaro nelle spiegazioni e disponibile durante gli orari di ricevimento.',
   },

@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
 import { users, notes, quizzes, questions, answers, reviews, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
+import { fetchLatestNotes, fetchNotesPages } from '../lib/notes/noteFetch';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -51,10 +52,12 @@ async function seedNotes() {
     CREATE TABLE IF NOT EXISTS notes (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        subject VARCHAR(100) NOT NULL,
         title VARCHAR(100) NOT NULL,
-        content TEXT,
-        file_url TEXT NOT NULL
+        subject VARCHAR(100) NOT NULL,
+        description TEXT,
+        fileurl TEXT NOT NULL,
+        rating REAL NOT NULL DEFAULT 0,
+        date TEXT
     );
     `;
 
@@ -62,8 +65,8 @@ async function seedNotes() {
 
     const insertedNotes = await Promise.all(
     notes.map((note) => sql`
-        INSERT INTO notes (id, author_id, title, note, file_url)
-        VALUES (${note.id}, ${note.authorId}, ${note.title}, ${note.content}, ${note.fileUrl})
+        INSERT INTO notes (id, authorId, title, subject, description, fileurl, rating, date)
+        VALUES (${note.id}, ${note.authorId}, ${note.title}, ${note.subject}, ${note.description}, ${note.fileurl}, ${note.rating}, ${note.date})
         ON CONFLICT (id) DO NOTHING;
     `)
     );
@@ -85,7 +88,7 @@ async function seedQuizzes() {
 
     const insertedQuizzes = await Promise.all(
     quizzes.map((quiz) => sql`
-        INSERT INTO quizzes (id, author_id, title, description)
+        INSERT INTO quizzes (id, authorId, title, description)
         VALUES (${quiz.id}, ${quiz.authorId}, ${quiz.title}, ${quiz.description})
         ON CONFLICT (id) DO NOTHING;
     `)
@@ -105,7 +108,7 @@ async function seedQuestions() {
 
     const insertedQuestions = await Promise.all(
     questions.map((q) => sql`
-        INSERT INTO questions (id, quiz_id, text)
+        INSERT INTO questions (id, quizId, text)
         VALUES (${q.id}, ${q.quizId}, ${q.text})
         ON CONFLICT (id) DO NOTHING;
     `)
@@ -126,7 +129,7 @@ async function seedAnswers() {
 
     const insertedAnswers = await Promise.all(
     answers.map((a) => sql`
-        INSERT INTO answers (id, question_id, text, correct)
+        INSERT INTO answers (id, questionId, text, correct)
         VALUES (${a.id}, ${a.questionId}, ${a.text}, ${a.correct})
         ON CONFLICT (id) DO NOTHING;
     `)
@@ -141,8 +144,8 @@ async function seedReviews() {
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         noteId UUID REFERENCES notes(id),
         quizId UUID REFERENCES quizzes(id),
+        docente VARCHAR(100),
         authorId UUID NOT NULL REFERENCES users(id),
-        subject TEXT NOT NULL CHECK (subject IN ('docente', 'corso', 'quiz')),
         rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
         comment TEXT
     );
@@ -150,8 +153,8 @@ async function seedReviews() {
 
     const insertedReviews = await Promise.all(
     reviews.map((r) => sql`
-        INSERT INTO reviews (id, author_id, subject, rating, comment)
-        VALUES (${r.id}, ${r.authorId}, ${r.subject}, ${r.rating}, ${r.comment})
+        INSERT INTO reviews (id, noteId, authorId, rating, comment)
+        VALUES (${r.id}, ${r.noteId}, ${r.authorId}, ${r.rating}, ${r.comment})
         ON CONFLICT (id) DO NOTHING;
     `)
     );
@@ -172,7 +175,7 @@ async function seedTutoringOffers() {
 
     const insertedTutoringOffers = await Promise.all(
     tutoringOffers.map((o) => sql`
-        INSERT INTO tutoring_offers (id, tutor_id, course, description, availability)
+        INSERT INTO tutoring_offers (id, tutorId, course, description, availability)
         VALUES (${o.id}, ${o.tutorId}, ${o.course}, ${o.description}, ${o.availability})
         ON CONFLICT (id) DO NOTHING;
     `)
@@ -186,7 +189,7 @@ async function seedTutoringRequests() {
     CREATE TABLE IF NOT EXISTS tutoring_requests (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         offerId UUID NOT NULL REFERENCES tutoring_offers(id) ON DELETE CASCADE,
-        studentId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        studentId UUID NOT NULL REFERENCES users(id),
         description TEXT,
         state TEXT NOT NULL CHECK (state IN ('attesa', 'accettata', 'rifiutata')) DEFAULT 'attesa'
     );
@@ -194,7 +197,7 @@ async function seedTutoringRequests() {
 
     const insertedTutoringRequests = await Promise.all(
     tutoringRequests.map((r) => sql`
-        INSERT INTO tutoring_requests (id, offer_id, student_id, description)
+        INSERT INTO tutoring_requests (id, offerId, studentId, description)
         VALUES (${r.id}, ${r.offerId}, ${r.studentId}, ${r.description})
         ON CONFLICT (id) DO NOTHING;
     `)
@@ -203,18 +206,31 @@ async function seedTutoringRequests() {
     return insertedTutoringRequests;
 }
 
+async function resetDatabase() {
+  await sql`DROP TABLE IF EXISTS 
+    tutoring_requests,
+    tutoring_offers,
+    reviews,
+    answers,
+    questions,
+    quizzes,
+    notes,
+    users
+    CASCADE;`;
+}
+
 export async function GET() {
     try {
-        const result = await sql.begin((sql) => [
-            seedUsers(),
-            seedNotes(),
-            seedQuizzes(),
-            seedQuestions(),
-            seedAnswers(),
-            seedReviews(),
-            seedTutoringOffers(),
-            seedTutoringRequests(),
-        ]);
+        await resetDatabase();
+        await seedUsers();
+        await seedNotes();
+        await seedQuizzes();
+        await seedQuestions();
+        await seedAnswers();
+        await seedReviews();
+        await seedTutoringOffers();
+        await seedTutoringRequests();
+
 
         return Response.json({ message: 'Database seeded successfully' });
     } catch (error) {

@@ -26,12 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${urban.className} antialiased`}>
-        <header className="w-full h-full border-t-4 border-t-blue-900 border-b-1 border-b-blue-900 bg-white shadow-md">
+    <html lang="en" className="h-full bg-gray-50">
+      <body className={`${urban.className} h-full antialiased bg-gray-50`}>
+        <header className="w-full border-t-4 border-t-blue-900 border-b-1 border-b-blue-900 bg-white shadow-md">
           <Banner />
         </header>
-        <div className="bg-gray-100">
+        <div className="min-h-full bg-gray-50">
           {children}
         </div>
         <Footer/>

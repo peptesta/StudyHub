@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { fetchLatestNotes } from "./lib/notes/noteFetch";
 
-export default function Home() {
+export default async function Home() {
+
   return (
     <div className="relative w-full h-screen bg-[url('/redirect.png')] bg-cover bg-center flex items-center justify-center">
       <div className="bg-white bg-opacity-80 backdrop-blur-md rounded-xl p-6 flex items-center max-w-6xl shadow-xl">

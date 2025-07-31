@@ -15,9 +15,11 @@ export type Note = {
     authorId: string;
     subject: Subject;
     title: string;
-    content?: string;
-    fileUrl: string;
-    reviews?: Review[];
+    description?: string;
+    fileurl: string;
+    rating?: number;
+    reviews: Review[];
+    date: string;
 };
 
 export type NoteRaw = {
@@ -25,8 +27,10 @@ export type NoteRaw = {
     authorId: string;
     subject: Subject;
     title: string;
-    content?: string;
-    fileUrl: string;
+    description?: string;
+    fileurl: string;
+    rating: number;
+    date: string;
 }
 
 export type Quiz = {
@@ -69,8 +73,8 @@ export type Review = {
     id: string;
     noteId?: string;
     quizId?: string;
+    docente?: string;
     authorId: string;
-    subject: "docente" | "corso" | "quiz" | "appunti";
     rating: number;
     comment?: string;
 };
