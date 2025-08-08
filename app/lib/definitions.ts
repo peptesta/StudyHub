@@ -9,7 +9,7 @@ export type User = {
     img: string;
 };
 
-export type Subject = 'Fisica I' | 'Fisica II' | 'Matematica I' | 'Matematica II' | 'Chimica' | 'Algebra Lineare' | 'Statistica' | 'Analisi Matematica';
+export type Subject = 'Fisica I' | 'Fisica II' | 'Matematica I' | 'Matematica II' | 'Chimica' | 'Algebra Lineare' | 'Statistica' | 'Analisi Matematica' | 'Techweb';
 export type Note = {
     id: string;
     authorId: string;

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { fetchLatestNotes } from "./lib/notes/noteFetch";
 
 export default async function Home() {
 

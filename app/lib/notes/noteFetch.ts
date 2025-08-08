@@ -11,6 +11,8 @@ import {
     TutoringRequest,
 } from '../definitions';
 
+import { supabase } from '../supabase';
+
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
 export async function fetchLatestNotes() {
@@ -23,6 +25,22 @@ export async function fetchLatestNotes() {
     } catch (error) {
         console.error('Error fetching notes:', error);
         throw new Error('Failed to fetch notes');
+    }
+}
+
+export async function fetchNoteById(id: string){
+    try {
+        const data = await sql`
+            SELECT * FROM notes
+            WHERE id = ${id}
+        `;
+        if (data.length === 0) {
+            throw new Error('Note not found');
+        }
+        return data[0] as NoteRaw;
+    } catch (error) {
+        console.error('Error fetching note by ID:', error);
+        throw new Error('Failed to fetch note by ID');
     }
 }
 

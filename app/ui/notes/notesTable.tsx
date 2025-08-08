@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { DownloadNote, ViewNote, ReviewsNote } from '@/app/ui/buttons';
+import { DownloadNote, ViewNote, ReviewsNote } from '@/app/ui/notes/buttons';
 import { fetchFilteredNotes } from '@/app/lib/notes/noteFetch';
 import { getIconByExtension } from '@/app/lib/utils';
 
-export default async function InvoicesTable({
+export default async function NotesTable({
   query,
   currentPage,
 }: {
@@ -47,8 +47,8 @@ export default async function InvoicesTable({
                     <p>{note.description}</p>
                   </div>
                   <div className="flex justify-end gap-2">
-                    <ViewNote id={note.id} />
-                    <DownloadNote id={note.id} />
+                    <ViewNote noteurl={note.fileurl} />
+                    <DownloadNote noteurl={note.fileurl} />
                     <ReviewsNote noteId={note.id} rating={note.rating!}/>
                   </div>
                 </div>
@@ -107,8 +107,8 @@ export default async function InvoicesTable({
                   </td>
                   <td className="whitespace-nowrap py-3 pl-6 pr-3">
                     <div className="flex justify-end items-center gap-3">
-                        <ViewNote id={note.id} />
-                        <DownloadNote id={note.id} />
+                        <ViewNote noteurl={note.fileurl} />
+                        <DownloadNote noteurl={note.fileurl} />
                         <ReviewsNote noteId={note.id} rating={note.rating!}/>
                     </div>
                   </td>

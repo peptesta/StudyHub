@@ -38,6 +38,7 @@ export default function Search({ placeholder }: { placeholder: string }) {
             />
             <SearchIcon className="absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
         </div>
+        { /* Ricerca con filtri
         <motion.button
             onClick={() => setClicked(!clicked)}
             className="px-4 py-2 text-gray-600"
@@ -67,7 +68,7 @@ export default function Search({ placeholder }: { placeholder: string }) {
               />
             ))}
             </motion.div>
-        )}
+        )} */}
         </div>
     </div>
     );

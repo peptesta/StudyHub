@@ -59,3 +59,12 @@ export const generatePagination = (currentPage: number, totalPages: number) => {
     totalPages,
   ];
 };
+
+export function extractFilePathFromPublicUrl(publicUrl: string): string | null {
+  const parts = publicUrl.split('/object/public/');
+  if (parts.length !== 2) return null;
+
+  const url = parts[1].split('/').slice(1).join('/');
+  console.log('Extracted file path:', url);
+  return url;
+}

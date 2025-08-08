@@ -1,7 +1,6 @@
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
 import { users, notes, quizzes, questions, answers, reviews, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
-import { fetchLatestNotes, fetchNotesPages } from '../lib/notes/noteFetch';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -30,12 +29,12 @@ async function seedUsers() {
 
     const insertedUsers = await Promise.all(
     users.map(async (user) => {
-        //const hashedPassword = await bcrypt.hash(user.password, 10);
+        const hashedPassword = await bcrypt.hash(user.password, 10);
         return sql`
         INSERT INTO users (id, name, surname, email, password, course, description, image_url)
         VALUES (
             ${user.id}, ${user.name}, ${user.surname}, ${user.email},
-            ${user.password}, ${user.course}, ${user.description}, ${user.img}
+            ${hashedPassword}, ${user.course}, ${user.description}, ${user.img}
         )
         ON CONFLICT (id) DO NOTHING;
         `;
@@ -221,7 +220,7 @@ async function resetDatabase() {
 
 export async function GET() {
     try {
-        await resetDatabase();
+        //await resetDatabase();
         await seedUsers();
         await seedNotes();
         await seedQuizzes();

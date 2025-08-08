@@ -24,7 +24,7 @@ export default function Banner() {
       {/* Logo */}
       <div className="flex items-center">
         <Image
-          src="/logo.png" // cambia con il tuo path/logo
+          src="/logo.png" 
           alt="StudyHub Logo"
           width={40}
           height={40}

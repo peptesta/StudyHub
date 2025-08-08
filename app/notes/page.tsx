@@ -3,6 +3,7 @@ import { NotesTableSkeleton } from '../ui/skeletons';
 import Search from '@/app/ui/search';
 import NotesTable from '@/app/ui/notes/notesTable';
 import Pagination from '@/app/ui/pagination';
+import { CreateNote } from '@/app/ui/notes/buttons';
 import { fetchNotesPages } from '@/app/lib/notes/noteFetch'
 export default async function Notes(props: {
     searchParams?: Promise<{
@@ -21,6 +22,9 @@ export default async function Notes(props: {
             <div className='mx-auto px-4 py-12'>
                 <div className='flex w-[30%] px-25 justify-start items-center mb-4'>
                     <Search placeholder="Cerca per titolo, corso o data..." />
+                    <div className='ml-32'>
+                        <CreateNote />
+                    </div>
                 </div>
                 <Suspense key={query + currentPage} fallback={<NotesTableSkeleton/>}>
                     <NotesTable query={query} currentPage={currentPage} />
