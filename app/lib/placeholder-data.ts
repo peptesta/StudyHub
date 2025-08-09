@@ -1,3 +1,5 @@
+import { date } from "zod";
+
 export const users = [
   {
     id: '1d9f0a98-b48b-4fc1-b7a2-4a073e22a999',
@@ -73,6 +75,37 @@ export const reviews = [
     authorId: users[0].id,
     rating: 5,
     comment: 'Molto chiaro nelle spiegazioni e disponibile durante gli orari di ricevimento.',
+  },
+];
+
+export const studyrooms = [
+  {
+    id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
+    name: 'Sala Studio A',
+    description: 'Spazio tranquillo per studiare in gruppo.',
+    capacity: 10,
+    location: 'Piano Terra, Edificio Centrale',
+    lat: 40.851774,
+    lng: 14.268124,
+    img: [
+      '/studyrooms/sala-studio-a-1.jpg',
+      '/studyrooms/sala-studio-a-2.jpg',
+    ],
+    date: '2025-04-01',
+  },
+  {
+    id: 'd2e3f4c5-6789-01ab-cdef-2345678901bc',
+    name: 'Sala Studio B',
+    description: 'Sala con lavagna e proiettore, ideale per presentazioni.',
+    capacity: 15,
+    location: 'Primo Piano, Edificio B',
+    lat: 40.852774,
+    lng: 14.269124,
+    img: [
+      '/studyrooms/sala-studio-b-1.jpg',
+      '/studyrooms/sala-studio-b-2.jpg',
+    ],
+    date: '2025-04-02',
   },
 ];
 

@@ -1,17 +1,9 @@
 import postgres from 'postgres';
 import { 
-    User, 
     Note,
     NoteRaw, 
-    Quiz, 
-    Question, 
-    Answer, 
     Review, 
-    TutoringOffer, 
-    TutoringRequest,
 } from '../definitions';
-
-import { supabase } from '../supabase';
 
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 

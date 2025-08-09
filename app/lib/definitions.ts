@@ -79,6 +79,40 @@ export type Review = {
     comment?: string;
 };
 
+export type StudyRoomRaw = {
+    id: string;
+    name: string;
+    description?: string;
+    capacity: number;
+    location: string;
+    lat: number;
+    lng: number;
+    img?: string[];
+}
+
+export type StudyRoom = {
+    id: string;
+    name: string;
+    description?: string;
+    capacity: number;
+    location: string;
+    lat: number;
+    lng: number;
+    img?: string[];
+    reviews?: Review[];
+}
+
+export type Studyroom = {
+    id: string;
+    name: string;
+    description?: string;
+    capacity: number;
+    location: string;
+    lat: number;
+    lng: number;
+    img: string[];
+}
+
 export type TutoringOffer = {
     id: string;
     tutorId: string;

@@ -68,7 +68,7 @@ export async function createNote(formData: FormData) {
 }
 
 
-const UpdateNote = FormSchema.omit({ id: true, date: true, fileurl: true });
+const UpdateNote = FormSchema.omit({ id: true, date: true});
 
 export async function updateNote(id: string, formData: FormData) {
   const { title, description, subject } = UpdateNote.parse({

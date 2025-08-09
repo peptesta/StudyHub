@@ -19,7 +19,6 @@ export async function DownloadNote({ noteurl }: { noteurl: string }) {
   console.log('File path:', filePath);
 
   if (!filePath) {
-    console.error('File path is null or undefined, aborting signed URL creation');
     return;
   }
 

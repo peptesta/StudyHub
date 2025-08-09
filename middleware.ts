@@ -8,6 +8,8 @@ export const config = {
     '/notes/create',
     '/notes/(.*)/edit',
     '/notes/(.*)/delete',
-    '/profile'
+    '/profile',
+    '/login',
+    '/register',
   ],
 };

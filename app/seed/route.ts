@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
-import { users, notes, quizzes, questions, answers, reviews, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
+import { users, notes, quizzes, questions, answers, reviews, studyrooms, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -143,6 +143,7 @@ async function seedReviews() {
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         noteId UUID REFERENCES notes(id),
         quizId UUID REFERENCES quizzes(id),
+        studyroomId UUID REFERENCES studyrooms(id),
         docente VARCHAR(100),
         authorId UUID NOT NULL REFERENCES users(id),
         rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
@@ -160,6 +161,34 @@ async function seedReviews() {
 
     return insertedReviews;
 }
+
+async function seedStudyRooms() {
+
+    await sql`
+    CREATE TABLE IF NOT EXISTS studyrooms (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        name VARCHAR(100) NOT NULL,
+        description TEXT,
+        capacity INTEGER NOT NULL,
+        location TEXT NOT NULL,
+        lat FLOAT NOT NULL,
+        lng FLOAT NOT NULL,
+        img TEXT[],
+        date TEXT NOT NULL
+    );
+    `;
+
+    const insertedStudyRooms = await Promise.all(
+        studyrooms.map((s) => sql`
+            INSERT INTO studyrooms (id, name, description, capacity, location, lat, lng, img, date)
+            VALUES (${s.id}, ${s.name}, ${s.description}, ${s.capacity}, ${s.location}, ${s.lat}, ${s.lng}, ${s.img}, ${s.date})
+            ON CONFLICT (id) DO NOTHING;
+        `)
+    );
+
+    return insertedStudyRooms;
+}
+
 
 async function seedTutoringOffers() {
     await sql`
@@ -226,9 +255,10 @@ export async function GET() {
         await seedQuizzes();
         await seedQuestions();
         await seedAnswers();
-        await seedReviews();
+        await seedStudyRooms();
         await seedTutoringOffers();
         await seedTutoringRequests();
+        await seedReviews();  //Per ultimo necessariamente
 
 
         return Response.json({ message: 'Database seeded successfully' });

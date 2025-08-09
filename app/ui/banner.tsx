@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import { useState } from 'react';
+import { label } from 'framer-motion/client';
 
 export default function Banner() {
 
@@ -13,6 +14,7 @@ export default function Banner() {
   const links = [
   { href: '/home', label: 'Home' },
   { href: '/notes', label: 'Notes' },
+  { href: '/map', label: 'Map' },
   { href: '/quizzes', label: 'Quizzes' },
   { href: '/tutoring', label: 'Tutoring' },
   ];
