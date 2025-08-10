@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Banner from "@/app/ui/banner";
 import { urban } from '@/app/ui/fonts';
-import Footer from "@/app/ui/Footer";
+import Footer from "@/app/ui/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

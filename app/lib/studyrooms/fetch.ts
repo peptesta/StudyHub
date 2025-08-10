@@ -7,6 +7,21 @@ import {
 
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
+export async function fetchStudyRoomsByCoord(coords: { lat: number; lng: number }): Promise<StudyRoomRaw[]> {
+  const latMin = coords.lat - 0.1;
+  const latMax = coords.lat + 0.1;
+  const lngMin = coords.lng - 0.1;
+  const lngMax = coords.lng + 0.1;
+
+  const studyRoomsRaw: StudyRoomRaw[] = await sql`
+    SELECT * FROM studyrooms
+    WHERE lat BETWEEN ${latMin} AND ${latMax}
+    AND lng BETWEEN ${lngMin} AND ${lngMax}
+  `;
+
+  return studyRoomsRaw;
+}
+
 export async function fecthStudyRoomById(id: string) : Promise<StudyRoomRaw | null> {
     const studyRoomRaw: StudyRoomRaw[] = await sql`
         SELECT * FROM studyrooms WHERE id = ${id};

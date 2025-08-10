@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import Link from 'next/link';
-import { urban } from '../fonts';
+import { urban } from '@/app/ui/fonts';
 
 interface Breadcrumb {
   label: string;

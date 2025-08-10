@@ -1,5 +1,5 @@
 import Form from '@/app/ui/notes/create-form';
-import Breadcrumbs from '@/app/ui/notes/breadcrumbs';
+import Breadcrumbs from '@/app/ui/breadcrumbs';
 import { auth } from '@/auth';
 import { getUser } from '@/app/lib/users/userFetch';
  

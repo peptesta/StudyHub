@@ -1,5 +1,5 @@
 import Form from '@/app/ui/notes/edit-form';
-import Breadcrumbs from '@/app/ui/notes/breadcrumbs';
+import Breadcrumbs from '@/app/ui/breadcrumbs';
 import { fetchNoteById } from '@/app/lib/notes/noteFetch';
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {

@@ -65,6 +65,5 @@ export function extractFilePathFromPublicUrl(publicUrl: string): string | null {
   if (parts.length !== 2) return null;
 
   const url = parts[1].split('/').slice(1).join('/');
-  console.log('Extracted file path:', url);
   return url;
 }

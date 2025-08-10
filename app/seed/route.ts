@@ -137,7 +137,7 @@ async function seedAnswers() {
     return insertedAnswers;
 }
 
-async function seedReviews() {
+async function seedNoteReviews() {
     await sql`
     CREATE TABLE IF NOT EXISTS reviews (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -167,21 +167,24 @@ async function seedStudyRooms() {
     await sql`
     CREATE TABLE IF NOT EXISTS studyrooms (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        authorId UUID REFERENCES users(id) NOT NULL,
         name VARCHAR(100) NOT NULL,
-        description TEXT,
-        capacity INTEGER NOT NULL,
+        capacity VARCHAR NOT NULL,
         location TEXT NOT NULL,
         lat FLOAT NOT NULL,
         lng FLOAT NOT NULL,
         img TEXT[],
+        rating FLOAT NOT NULL DEFAULT 0,
+        features JSONB NOT NULL DEFAULT '{}'::jsonb,
         date TEXT NOT NULL
     );
     `;
 
+    studyrooms.map((s) => console.log(s))
     const insertedStudyRooms = await Promise.all(
         studyrooms.map((s) => sql`
-            INSERT INTO studyrooms (id, name, description, capacity, location, lat, lng, img, date)
-            VALUES (${s.id}, ${s.name}, ${s.description}, ${s.capacity}, ${s.location}, ${s.lat}, ${s.lng}, ${s.img}, ${s.date})
+            INSERT INTO studyrooms (id, authorId, name, capacity, location, lat, lng, img, rating, features, date)
+            VALUES (${s.id}, ${s.authorId}, ${s.name}, ${s.capacity}, ${s.location}, ${s.lat}, ${s.lng}, ${s.img}, ${s.rating}, ${JSON.stringify(s.features)}, ${s.date})
             ON CONFLICT (id) DO NOTHING;
         `)
     );
@@ -236,6 +239,7 @@ async function seedTutoringRequests() {
 
 async function resetDatabase() {
   await sql`DROP TABLE IF EXISTS 
+    studyrooms,
     tutoring_requests,
     tutoring_offers,
     reviews,
@@ -249,7 +253,7 @@ async function resetDatabase() {
 
 export async function GET() {
     try {
-        //await resetDatabase();
+        await resetDatabase();
         await seedUsers();
         await seedNotes();
         await seedQuizzes();
@@ -258,7 +262,7 @@ export async function GET() {
         await seedStudyRooms();
         await seedTutoringOffers();
         await seedTutoringRequests();
-        await seedReviews();  //Per ultimo necessariamente
+        await seedNoteReviews();  //Per ultimo necessariamente
 
 
         return Response.json({ message: 'Database seeded successfully' });

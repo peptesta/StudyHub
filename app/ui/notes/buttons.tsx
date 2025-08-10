@@ -16,7 +16,6 @@ import { extractFilePathFromPublicUrl } from '@/app/lib/utils';
 export async function DownloadNote({ noteurl }: { noteurl: string }) {
 
   const filePath = extractFilePathFromPublicUrl(noteurl);
-  console.log('File path:', filePath);
 
   if (!filePath) {
     return;

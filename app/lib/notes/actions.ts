@@ -21,7 +21,6 @@ const FormSchema = z.object({
 const CreateNote = FormSchema.omit({ id: true, date: true })
  
 export async function createNote(formData: FormData) {
-  console.log(formData)
   const { authorId, title, description, subject } = CreateNote.parse({
     authorId: formData.get('authorId'),
     title: formData.get('title'),
@@ -57,10 +56,16 @@ export async function createNote(formData: FormData) {
 
   const fileurl = publicData.publicUrl;
 
+  const { data, error } = await supabase
+  .storage
+  .from('studyroom')
+  .createSignedUrl(fileurl, 60, {
+  });
+
   // Salva la nota nel database
   await sql`
     INSERT INTO notes (authorId, title, description, subject, fileurl, date)
-    VALUES (${authorId}, ${title}, ${description}, ${subject}, ${fileurl}, ${date})
+    VALUES (${authorId}, ${title}, ${description}, ${subject}, ${data?.signedUrl || ''}, ${date})
   `;
 
   revalidatePath('/notes');

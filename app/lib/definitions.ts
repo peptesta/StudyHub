@@ -79,15 +79,27 @@ export type Review = {
     comment?: string;
 };
 
+export type StudyRoomFeatures = {
+    wifi: boolean;
+    printers: boolean;
+    tableQuality: number; // da 1 a 5
+    chairQuality: number; // da 1 a 5
+    outlets: boolean;
+    quietness: number; // da 1 a 5
+};
+
 export type StudyRoomRaw = {
     id: string;
+    authorId: string;
     name: string;
-    description?: string;
     capacity: number;
-    location: string;
+    location?: string;
     lat: number;
     lng: number;
     img?: string[];
+    rating: number;
+    features: StudyRoomFeatures;
+    date: string;
 }
 
 export type StudyRoom = {
@@ -99,7 +111,9 @@ export type StudyRoom = {
     lat: number;
     lng: number;
     img?: string[];
+    rating: number;
     reviews?: Review[];
+    date: string
 }
 
 export type Studyroom = {

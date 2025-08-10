@@ -11,5 +11,6 @@ export const config = {
     '/profile',
     '/login',
     '/register',
+    '/studyrooms/create',
   ],
 };

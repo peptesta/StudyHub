@@ -81,9 +81,9 @@ export const reviews = [
 export const studyrooms = [
   {
     id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
+    authorId: users[1].id,
     name: 'Sala Studio A',
-    description: 'Spazio tranquillo per studiare in gruppo.',
-    capacity: 10,
+    capacity: '10',
     location: 'Piano Terra, Edificio Centrale',
     lat: 40.851774,
     lng: 14.268124,
@@ -91,13 +91,22 @@ export const studyrooms = [
       '/studyrooms/sala-studio-a-1.jpg',
       '/studyrooms/sala-studio-a-2.jpg',
     ],
+    rating: 3.2,
+    features: {
+      "wifi": true,
+      "printers": true,
+      "tableQuality": 5,
+      "chairQuality": 5,
+      "outlets": true,
+      "quietness": 4
+    },
     date: '2025-04-01',
   },
   {
     id: 'd2e3f4c5-6789-01ab-cdef-2345678901bc',
+    authorId: users[0].id,
     name: 'Sala Studio B',
-    description: 'Sala con lavagna e proiettore, ideale per presentazioni.',
-    capacity: 15,
+    capacity: '15',
     location: 'Primo Piano, Edificio B',
     lat: 40.852774,
     lng: 14.269124,
@@ -105,7 +114,62 @@ export const studyrooms = [
       '/studyrooms/sala-studio-b-1.jpg',
       '/studyrooms/sala-studio-b-2.jpg',
     ],
+    rating: 1.5,
+    features: {
+      "wifi": true,
+      "printers": true,
+      "tableQuality": 5,
+      "chairQuality": 5,
+      "outlets": true,
+      "quietness": 4
+    },
     date: '2025-04-02',
+  },
+  {
+    id:  'c5a0d62a-1234-4f67-bd93-0ef7d1a3142b',
+    authorId: users[0].id,
+    name: 'Sala Studio Milano Centrale',
+    capacity: '12',
+    location: 'Piano 1, Via Vittor Pisani, Milano',
+    lat: 45.484848,
+    lng: 9.204348,
+    img: [
+      '/studyrooms/sala-studio-milano-1.jpg',
+      '/studyrooms/sala-studio-milano-2.jpg',
+    ],
+    rating: 2.2,
+    features: {
+      "wifi": true,
+      "printers": true,
+      "tableQuality": 5,
+      "chairQuality": 5,
+      "outlets": true,
+      "quietness": 4
+    },
+    date: '2025-05-01',
+  },
+  {
+    id:  'c5a0d62a-1214-4f67-bd93-0ef7d1a3142b',
+    authorId: users[1].id,
+    name: 'Sala Studio Roma Termini',
+    capacity: '50+',
+    location: 'Piano 2, Via Giovanni Giolitti, Roma',
+    lat: 41.900932,
+    lng: 12.500330,
+    img: [
+      '/studyrooms/sala-studio-roma-1.jpg',
+      '/studyrooms/sala-studio-roma-2.jpg',
+    ],
+    rating: 4.5,
+    features: {
+      "wifi": true,
+      "printers": true,
+      "tableQuality": 5,
+      "chairQuality": 5,
+      "outlets": true,
+      "quietness": 4
+    },
+    date: '2025-05-02',
   },
 ];
 
