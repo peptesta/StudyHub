@@ -31,30 +31,24 @@ export async function fecthStudyRoomById(id: string) : Promise<StudyRoomRaw | nu
         return null;
     }
 
-    return studyRoomRaw[0] as StudyRoomRaw;
-}
+    return {
+        ...studyRoomRaw[0],
+        features: typeof studyRoomRaw[0].features === "string"
+          ? JSON.parse(studyRoomRaw[0].features)
+          : studyRoomRaw[0].features
+    } as StudyRoomRaw;}
 
-export async function fetchStudyRooms(): Promise<StudyRoomRaw[]> {
-    const studyRoomsRaw: StudyRoomRaw[] = await sql`
-        SELECT * FROM studyrooms;
+export async function fetchStudyRoomByRaw(room: StudyRoomRaw): Promise<StudyRoom | null> {
+
+    const reviews = await sql<Review[]>`
+        SELECT *
+        FROM reviews
+        WHERE studyroomId = ${room.id}
     `;
-
-    return studyRoomsRaw;
-}
-
-export async function fetchStudyRoomsByRaw(): Promise<StudyRoom[]> {
-    const studyRoomsRaw: StudyRoomRaw[] = await fetchStudyRooms();
-
-    const studyRooms: StudyRoom[] = [];
-    for (const room of studyRoomsRaw) {
-        const reviews: Review[] = await sql`
-            SELECT * FROM reviews WHERE studyroomId = ${room.id};
-        `;
-        studyRooms.push({
-            ...room,
-            reviews: reviews
-        });
-    }
     
-    return studyRooms;
+    return {
+        ...room,
+        location: room.location ?? "",
+        reviews
+    };
 }

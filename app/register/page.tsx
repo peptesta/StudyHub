@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
 import RegisterForm from '../ui/register-form';
-import { SessionProvider } from 'next-auth/react';
- 
+import Link from 'next/link'; 
+
 export default function RegisterPage() {
   return (
     <main className="flex bg-[url('/redirect.png')] bg-cover bg-center items-center justify-center md:h-screen">
@@ -23,6 +23,16 @@ export default function RegisterPage() {
         <Suspense>
           <RegisterForm />
         </Suspense>
+        <div className='bg-white rounded text-blue-900 p-4 text-md'>
+          <div className='flex justify-center'>Already have an account?</div>
+          <div className='flex justify-center'>
+            <Link
+            href={'/login'}
+            className='hover:underline'
+            >
+              Sign in
+            </Link></div>
+        </div>
       </div>
     </main>
   );

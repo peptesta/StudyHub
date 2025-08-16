@@ -83,13 +83,12 @@ export const studyrooms = [
     id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
     authorId: users[1].id,
     name: 'Sala Studio A',
-    capacity: '10',
     location: 'Piano Terra, Edificio Centrale',
     lat: 40.851774,
     lng: 14.268124,
     img: [
-      '/studyrooms/sala-studio-a-1.jpg',
-      '/studyrooms/sala-studio-a-2.jpg',
+      'https://ppgeuqehwcstafhrtoul.supabase.co/storage/v1/object/public/studyrooms/images.jpeg',
+      'https://ppgeuqehwcstafhrtoul.supabase.co/storage/v1/object/public/studyrooms/studentiarchitetturafornovecchio.jpg',
     ],
     rating: 3.2,
     features: {
@@ -98,7 +97,15 @@ export const studyrooms = [
       "tableQuality": 5,
       "chairQuality": 5,
       "outlets": true,
-      "quietness": 4
+      "quietness": 4,
+      "capacity": '10',
+      "closeToBars": true,
+      "closeToWC": true,
+      "AC": true,
+      "windows": false,
+      "pmr": true,
+      "whiteboard": false,
+      "vendingmachine": true
     },
     date: '2025-04-01',
   },
@@ -106,7 +113,6 @@ export const studyrooms = [
     id: 'd2e3f4c5-6789-01ab-cdef-2345678901bc',
     authorId: users[0].id,
     name: 'Sala Studio B',
-    capacity: '15',
     location: 'Primo Piano, Edificio B',
     lat: 40.852774,
     lng: 14.269124,
@@ -121,7 +127,15 @@ export const studyrooms = [
       "tableQuality": 5,
       "chairQuality": 5,
       "outlets": true,
-      "quietness": 4
+      "quietness": 4,
+      "capacity": '50+',
+      "closeToBars": true,
+      "closeToWC": true,
+      "AC": true,
+      "windows": false,
+      "pmr": true,
+      "whiteboard": false,
+      "vendingmachine": true
     },
     date: '2025-04-02',
   },
@@ -129,7 +143,6 @@ export const studyrooms = [
     id:  'c5a0d62a-1234-4f67-bd93-0ef7d1a3142b',
     authorId: users[0].id,
     name: 'Sala Studio Milano Centrale',
-    capacity: '12',
     location: 'Piano 1, Via Vittor Pisani, Milano',
     lat: 45.484848,
     lng: 9.204348,
@@ -144,7 +157,15 @@ export const studyrooms = [
       "tableQuality": 5,
       "chairQuality": 5,
       "outlets": true,
-      "quietness": 4
+      "quietness": 4,
+      "capacity": '30',
+      "closeToBars": true,
+      "closeToWC": true,
+      "AC": true,
+      "windows": false,
+      "pmr": true,
+      "whiteboard": false,
+      "vendingmachine": true
     },
     date: '2025-05-01',
   },
@@ -152,7 +173,6 @@ export const studyrooms = [
     id:  'c5a0d62a-1214-4f67-bd93-0ef7d1a3142b',
     authorId: users[1].id,
     name: 'Sala Studio Roma Termini',
-    capacity: '50+',
     location: 'Piano 2, Via Giovanni Giolitti, Roma',
     lat: 41.900932,
     lng: 12.500330,
@@ -167,11 +187,29 @@ export const studyrooms = [
       "tableQuality": 5,
       "chairQuality": 5,
       "outlets": true,
-      "quietness": 4
+      "quietness": 4,
+      "capacity": '50+',
+      "closeToBars": true,
+      "closeToWC": true,
+      "AC": true,
+      "windows": false,
+      "pmr": true,
+      "whiteboard": false,
+      "vendingmachine": true
     },
     date: '2025-05-02',
   },
 ];
+
+export const reviewsStudyroom = [
+  {
+    id: 'f3c16c83-7920-4f5f-a8f9-2f24c6c6f403',
+    studyroomId: studyrooms[0].id,
+    authorId: users[0].id,
+    rating: 5,
+    comment: "Bell'aula studio!"
+  }
+]
 
 export const tutoringOffers = [
   {

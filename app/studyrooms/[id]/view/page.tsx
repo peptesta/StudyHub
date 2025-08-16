@@ -1,64 +1,124 @@
-import { fecthStudyRoomById } from "@/app/lib/studyrooms/fetch";
+import { fecthStudyRoomById, fetchStudyRoomByRaw } from "@/app/lib/studyrooms/fetch";
+import { ReviewsStudyRoom } from "@/app/ui/studyrooms/buttons";
+import ImageGallery from "@/app/ui/imggallery"
+import Link from "next/link";
+import FeaturesRow from "@/app/ui/studyrooms/featurerow";
 import Image from "next/image";
+import JustLeafletMapWrapper from "@/app/ui/justonemapwrapper";
+import ReviewViewer from "@/app/ui/studyrooms/reviewviewer";
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {
 
-    const { id } = await props.params;
-    const room = await fecthStudyRoomById(id);
+  //Lavorando sulla barca tolgo questo codice che non c'è internet
+  const { id } = await props.params;
+  const roomRaw = await fecthStudyRoomById(id);
 
-    if(!room){
-        <div>
-            Aula non trovata...
-        </div>
-        return;
-    }
+  if(!roomRaw){
+  <div>
+      Aula non trovata...
+  </div>
+  return;
+  }
+
+  const room = await fetchStudyRoomByRaw(roomRaw)
+
+  if(!room){
+  <div>
+    Aula non trovata...
+  </div>
+  return;
+  }
+
+  //Dichiaro una room statica per lavorare quando non ho connessione (non cìè authorId)
+  /*
+  const room = {
+    id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
+    name: 'Sala Studio A',
+    location: 'Piano Terra, Edificio Centrale',
+    lat: 40.851774,
+    lng: 14.268124,
+    img: [
+      '/studyrooms/sala-studio-a-1.jpg',
+      '/studyrooms/sala-studio-a-2.jpg',
+    ],
+    rating: 3.5,
+    features: {
+      "wifi": true,
+      "printers": true,
+      "tableQuality": 5,
+      "chairQuality": 5,
+      "outlets": true,
+      "quietness": 4,
+      "capacity": '10',
+      "closeToBars": true,
+      "closeToWC": true,
+      "AC": true,
+      "windows": false,
+      "pmr": true,
+      "whiteboard": false,
+      "vendingmachine": true
+    },
+    date: '2025-04-01',
+  }
+    */
 
   return (
-    <div className="max-w-4xl mx-auto bg-white rounded-lg shadow p-6">
-      {/* Gallery immagini anteprime */}
-      {room.img && room.img.length > 0 && (
-        <div className="flex space-x-4 overflow-x-auto mb-6">
-          {room.img.map((src, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 w-32 h-24 rounded overflow-hidden border border-gray-200"
+    <div className="w-[80%] mx-auto bg-gray-50 p-6">
+      <div className="w-full h-full shadow-lg">
+
+        { /* Titolo e recensioni */ }
+        <div className="grid grid-cols-6 gap-28 rounded-t w-full h-full bg-blue-900">
+          <div className="col-span-5 p-4">
+            <h1 className="font-bold text-4xl">{room.name}</h1>
+          </div>
+          <div className="col-span-1 p-4">
+            <h1><ReviewsStudyRoom studyroomid={room.id} rating={room.rating}/></h1>
+          </div>
+        </div>
+
+        { /* Immagini */ }
+        <div className="w-full relative">
+          <ImageGallery images={room.img || []}/>
+            <Link
+              href={`/studyrooms/${room.id}/edit/addimgs`}
+              className="absolute text-lg top-2 right-2 bg-blue-900 hover:bg-blue-700 text-white px-3 py-1 rounded shadow"
             >
-              <Image
-                src={src}
-                alt={`${room.name} image ${i + 1}`}
-                width={128}
-                height={96}
-                className="object-cover"
-                unoptimized={true} // se usi URL esterni
-              />
-            </div>
-          ))}
+              Aggiungi foto
+            </Link>
         </div>
-      )}
 
-      {/* Dettagli stanza */}
-      <h1 className="text-2xl font-semibold mb-4">{room.name}</h1>
-      {room.location && (
-        <p className="mb-4 text-gray-700">{room.location}</p>
-      )}
+        { /* Features */ }
+        <div className="w-full">
+          <FeaturesRow features={room.features}/>
+        </div>
 
-      <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-gray-800">
-        <div>
-          <span className="font-semibold">Capacità:</span> {room.capacity}
+        { /*  Location */ }
+        <div className="w-full grid grid-cols-10">
+          <div className="col-span-1">
+            <Image
+              src='/icons/location.png'
+              width={64}
+              height={64}
+              alt='lebron'
+            ></Image>
+          </div>
+          <div className="col-span-9 mt-2">
+            <h1 className="font-bold text-xl text-black">{room.location}</h1>
+          </div>
         </div>
-        <div>
-          <span className="font-semibold">Posizione:</span> {room.location}
+
+        { /*  Mappa */ }
+        <div className="w-full h-100 border-t-4 border-t-blue-900 border-b-4 border-b-blue-900 p-4">
+          <JustLeafletMapWrapper coords={{ lat: room.lat, lng: room.lng }}/>
         </div>
-        <div>
-          <span className="font-semibold">Valutazione:</span> {room.rating.toFixed(1)} / 5
+
+        { /*  Recensioni */ }
+        <div className="w-full">
+          <ReviewViewer rating={room.rating} reviews={room.reviews || []} id={room.id}/>
         </div>
-        <div>
-          <span className="font-semibold">Data ultima modifica:</span> {new Date(room.date).toLocaleDateString()}
-        </div>
-        <div className="col-span-2">
-          <span className="font-semibold">Coordinate:</span> {room.lat.toFixed(5)}, {room.lng.toFixed(5)}
-        </div>
+        
       </div>
+      
     </div>
   );
 }

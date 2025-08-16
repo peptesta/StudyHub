@@ -65,7 +65,7 @@ export async function createNote(formData: FormData) {
   // Salva la nota nel database
   await sql`
     INSERT INTO notes (authorId, title, description, subject, fileurl, date)
-    VALUES (${authorId}, ${title}, ${description}, ${subject}, ${data?.signedUrl || ''}, ${date})
+    VALUES (${authorId}, ${title}, ${description}, ${subject}, ${fileurl || ''}, ${date})
   `;
 
   revalidatePath('/notes');

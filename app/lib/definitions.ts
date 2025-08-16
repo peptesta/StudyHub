@@ -4,12 +4,22 @@ export type User = {
     surname: string;
     email: string;
     password: string;
-    course: string;
+    university: string;
     description?: string;
     img: string;
+    date: string;
 };
 
-export type Subject = 'Fisica I' | 'Fisica II' | 'Matematica I' | 'Matematica II' | 'Chimica' | 'Algebra Lineare' | 'Statistica' | 'Analisi Matematica' | 'Techweb';
+export type Subject = 'Fisica I' 
+    | 'Fisica II' 
+    | 'Matematica I' 
+    | 'Matematica II' 
+    | 'Chimica' 
+    | 'Algebra Lineare' 
+    | 'Statistica' 
+    | 'Analisi Matematica' 
+    | 'Techweb';
+    
 export type Note = {
     id: string;
     authorId: string;
@@ -71,8 +81,10 @@ export type Answer = {
 
 export type Review = {
     id: string;
+    title: string;
     noteId?: string;
     quizId?: string;
+    studyroomId?: string,
     docente?: string;
     authorId: string;
     rating: number;
@@ -86,13 +98,20 @@ export type StudyRoomFeatures = {
     chairQuality: number; // da 1 a 5
     outlets: boolean;
     quietness: number; // da 1 a 5
+    capacity: string;
+    closeToBars: boolean;
+    closeToWC: boolean;
+    AC: boolean;
+    windows: boolean;
+    pmr: boolean;
+    whiteboard: boolean;
+    vendingmachine: boolean
 };
 
 export type StudyRoomRaw = {
     id: string;
     authorId: string;
     name: string;
-    capacity: number;
     location?: string;
     lat: number;
     lng: number;
@@ -106,13 +125,13 @@ export type StudyRoom = {
     id: string;
     name: string;
     description?: string;
-    capacity: number;
     location: string;
     lat: number;
     lng: number;
     img?: string[];
     rating: number;
     reviews?: Review[];
+    features: StudyRoomFeatures;
     date: string
 }
 

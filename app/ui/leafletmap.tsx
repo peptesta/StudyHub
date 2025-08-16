@@ -45,15 +45,13 @@ export default function LeafletMap({
     const map = useMap();
     useEffect(() => {
       if (position) {
-        map.flyTo(position, 13, { duration: 1 });
+        map.flyTo(position, 15, { duration: 1 });
       }
     }, [position, map]);
     return null;
   }
 
   const selectedRoom = studyRooms.find((r) => r.id === selectedRoomId);
-
-  console.log('1 feature room: ', studyRooms[0].features)
 
   return (
     <div className="flex h-screen w-full bg-gray-50">
@@ -76,7 +74,7 @@ export default function LeafletMap({
       <div className="w-3/5">
         <MapContainer
           center={[coords.lat, coords.lng]}
-          zoom={13}
+          zoom={15}
           style={{ height: '100vh', width: '100%' }}
         >
           <TileLayer

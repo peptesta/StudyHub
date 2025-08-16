@@ -1,6 +1,7 @@
 import LoginForm from '@/app/ui/login-form';
 import { Suspense } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
  
 export default function LoginPage() {
   return (
@@ -17,6 +18,16 @@ export default function LoginPage() {
         <Suspense>
           <LoginForm />
         </Suspense>
+        <div className='bg-white rounded text-blue-900 p-4 text-md'>
+          <div className='flex justify-center'>Don't have an account?</div>
+          <div className='flex justify-center'>
+            <Link
+            href={'/register'}
+            className='hover:underline'
+            >
+              Sign up
+            </Link></div>
+        </div>
       </div>
     </main>
   );

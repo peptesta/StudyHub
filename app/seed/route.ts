@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
-import { users, notes, quizzes, questions, answers, reviews, studyrooms, tutoringOffers, tutoringRequests } from '../lib/placeholder-data';
+import { users, notes, quizzes, questions, answers, reviews, studyrooms, tutoringOffers, tutoringRequests, reviewsStudyroom as studyroomreviews } from '../lib/placeholder-data';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -21,7 +21,8 @@ async function seedUsers() {
         password TEXT NOT NULL,
         course VARCHAR(100) NOT NULL,
         description TEXT,
-        image_url TEXT
+        image_url TEXT,
+        UNIQUE (email)
     );
     `;
 
@@ -137,7 +138,7 @@ async function seedAnswers() {
     return insertedAnswers;
 }
 
-async function seedNoteReviews() {
+async function seedReviews() {
     await sql`
     CREATE TABLE IF NOT EXISTS reviews (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -151,13 +152,20 @@ async function seedNoteReviews() {
     );
     `;
 
-    const insertedReviews = await Promise.all(
-    reviews.map((r) => sql`
+    const insertedReviews = await Promise.all([
+    ...reviews.map((r) => sql`
         INSERT INTO reviews (id, noteId, authorId, rating, comment)
         VALUES (${r.id}, ${r.noteId}, ${r.authorId}, ${r.rating}, ${r.comment})
         ON CONFLICT (id) DO NOTHING;
+    `),
+
+    ...studyroomreviews.map((r) => sql`
+        INSERT INTO reviews (id, studyroomId, authorId, rating, comment)
+        VALUES (${r.id}, ${r.studyroomId}, ${r.authorId}, ${r.rating}, ${r.comment})
+        ON CONFLICT (id) DO NOTHING;
     `)
-    );
+    ]);
+
 
     return insertedReviews;
 }
@@ -169,7 +177,6 @@ async function seedStudyRooms() {
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         authorId UUID REFERENCES users(id) NOT NULL,
         name VARCHAR(100) NOT NULL,
-        capacity VARCHAR NOT NULL,
         location TEXT NOT NULL,
         lat FLOAT NOT NULL,
         lng FLOAT NOT NULL,
@@ -183,8 +190,8 @@ async function seedStudyRooms() {
     studyrooms.map((s) => console.log(s))
     const insertedStudyRooms = await Promise.all(
         studyrooms.map((s) => sql`
-            INSERT INTO studyrooms (id, authorId, name, capacity, location, lat, lng, img, rating, features, date)
-            VALUES (${s.id}, ${s.authorId}, ${s.name}, ${s.capacity}, ${s.location}, ${s.lat}, ${s.lng}, ${s.img}, ${s.rating}, ${JSON.stringify(s.features)}, ${s.date})
+            INSERT INTO studyrooms (id, authorId, name, location, lat, lng, img, rating, features, date)
+            VALUES (${s.id}, ${s.authorId}, ${s.name}, ${s.location}, ${s.lat}, ${s.lng}, ${s.img}, ${s.rating}, ${JSON.stringify(s.features)}, ${s.date})
             ON CONFLICT (id) DO NOTHING;
         `)
     );
@@ -262,7 +269,7 @@ export async function GET() {
         await seedStudyRooms();
         await seedTutoringOffers();
         await seedTutoringRequests();
-        await seedNoteReviews();  //Per ultimo necessariamente
+        await seedReviews();  //Per ultimo necessariamente
 
 
         return Response.json({ message: 'Database seeded successfully' });

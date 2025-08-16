@@ -39,7 +39,7 @@ export function ReviewsStudyRoom({ studyroomid, rating }: { studyroomid: string;
   return (
     <Link
       href={`/studyrooms/${studyroomid}/reviews`}
-      className="flex items-center gap-1 rounded-md border h-[50%] p-2 bg-blue-900 hover:bg-blue-800"
+      className="flex items-center gap-1 rounded-md border h-[50%] p-2 bg-blue-900 hover:bg-blue-800 w-[7.25rem]" // larghezza fissa
     >
       {[...Array(fullStars)].map((_, i) => (
         <StarIcon key={`full-${i}`} className="text-yellow-400 fill-yellow-400 w-5 h-5" />
