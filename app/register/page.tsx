@@ -4,6 +4,7 @@ import RegisterForm from '../ui/register-form';
 import Link from 'next/link'; 
 
 export default function RegisterPage() {
+
   return (
     <main className="flex bg-[url('/redirect.png')] bg-cover bg-center items-center justify-center md:h-screen">
       <div className="relative mx-auto flex w-full max-w-[850px] flex-col space-y-2.5 p-4 md:-mt-32">
@@ -27,7 +28,7 @@ export default function RegisterPage() {
           <div className='flex justify-center'>Already have an account?</div>
           <div className='flex justify-center'>
             <Link
-            href={'/login'}
+            href={`/login`}
             className='hover:underline'
             >
               Sign in
@@ -37,3 +38,4 @@ export default function RegisterPage() {
     </main>
   );
 }
+

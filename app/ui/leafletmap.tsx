@@ -1,6 +1,5 @@
 'use client';
 
-import { Suspense } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -12,10 +11,8 @@ import Features from './studyrooms/features';
 
 
 export default function LeafletMap({
-  coords,
   studyRooms,
 }: {
-  coords: { lat: number; lng: number };
   studyRooms: StudyRoomRaw[];
 }) {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
@@ -53,6 +50,11 @@ export default function LeafletMap({
 
   const selectedRoom = studyRooms.find((r) => r.id === selectedRoomId);
 
+  const coordsMedie: { lat: number; lng: number } = {
+    lat: studyRooms.reduce((sum, room) => sum + room.lat, 0) / studyRooms.length,
+    lng: studyRooms.reduce((sum, room) => sum + room.lng, 0) / studyRooms.length,
+  };
+
   return (
     <div className="flex h-screen w-full bg-gray-50">
       {/* Colonna sinistra */}
@@ -73,7 +75,7 @@ export default function LeafletMap({
       {/* Colonna destra */}
       <div className="w-3/5">
         <MapContainer
-          center={[coords.lat, coords.lng]}
+          center={[coordsMedie.lat, coordsMedie.lng]}
           zoom={15}
           style={{ height: '100vh', width: '100%' }}
         >
@@ -82,7 +84,7 @@ export default function LeafletMap({
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          <MapCenterer position={[coords.lat, coords.lng]} />
+          <MapCenterer position={[coordsMedie.lat, coordsMedie.lng]} />
 
           {selectedRoom && <MapCenterer position={[selectedRoom.lat, selectedRoom.lng]} />}
 

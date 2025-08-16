@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
  
 export default function LoginPage() {
+
   return (
     <main className="flex bg-[url('/redirect.png')] bg-cover bg-center items-center justify-center md:h-screen">
       <div className="relative mx-auto flex w-full max-w-[400px] flex-col space-y-2.5 p-4 md:-mt-32">
@@ -22,7 +23,7 @@ export default function LoginPage() {
           <div className='flex justify-center'>Don't have an account?</div>
           <div className='flex justify-center'>
             <Link
-            href={'/register'}
+            href={`/register`}
             className='hover:underline'
             >
               Sign up

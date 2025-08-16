@@ -36,11 +36,13 @@ export async function register(
   const surname = formData.get('surname') as string;
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
-  const course = formData.get('course') as string;
+  const faculty = formData.get('faculty') as string;
   const description = formData.get('description') as string | undefined;
   const file = formData.get('img') as File;
 
-  if (!email || !password || !name || !surname || !course || !file) {
+  console.log(formData)
+
+  if (!email || !password || !name || !surname || !faculty || !file) {
     return 'All fields are required.';
   }
 
@@ -51,10 +53,10 @@ export async function register(
     const date = new Date().toISOString().split('T')[0];
 
     // Carica il file su Supabase
-    const fileName = `${Date.now()}-${file}`;
+    const fileName = `${Date.now()}-${file.name}`;
 
     const { data: uploadData, error: uploadError } = await supabase.storage
-      .from('notes')
+      .from('profilepics')
       .upload(fileName, file);
 
     if (uploadError || !uploadData) {
@@ -64,14 +66,14 @@ export async function register(
 
     // Ottieni la URL pubblica del file
     const { data: publicData } = supabase.storage
-      .from('notes')
+      .from('profilepics')
       .getPublicUrl(uploadData.path);
 
     const fileurl = publicData.publicUrl;
 
     await sql`
-        INSERT INTO users (name, surname, email, password, course, description, img)
-        VALUES (${name}, ${surname}, ${email}, ${hashedPassword}, ${course}, ${description || ''}, ${fileurl})
+        INSERT INTO users (name, surname, email, password, faculty, description, img)
+        VALUES (${name}, ${surname}, ${email}, ${hashedPassword}, ${faculty}, ${description || ''}, ${fileurl})
       `;
 
     // Auto-login after registration

@@ -19,5 +19,8 @@ export const authConfig = {
 
     },
   },
-  providers: [], // aggiungerai i provider in seguito
+  providers: [],
+  session: {
+    maxAge: 30 * 60
+  }
 } satisfies NextAuthConfig;

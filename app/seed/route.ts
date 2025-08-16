@@ -19,9 +19,9 @@ async function seedUsers() {
         surname VARCHAR(100) NOT NULL,
         email TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL,
-        course VARCHAR(100) NOT NULL,
+        faculty VARCHAR(100) NOT NULL,
         description TEXT,
-        image_url TEXT,
+        img TEXT,
         UNIQUE (email)
     );
     `;
@@ -32,10 +32,10 @@ async function seedUsers() {
     users.map(async (user) => {
         const hashedPassword = await bcrypt.hash(user.password, 10);
         return sql`
-        INSERT INTO users (id, name, surname, email, password, course, description, image_url)
+        INSERT INTO users (id, name, surname, email, password, faculty, description, img)
         VALUES (
             ${user.id}, ${user.name}, ${user.surname}, ${user.email},
-            ${hashedPassword}, ${user.course}, ${user.description}, ${user.img}
+            ${hashedPassword}, ${user.faculty}, ${user.description}, ${user.img}
         )
         ON CONFLICT (id) DO NOTHING;
         `;

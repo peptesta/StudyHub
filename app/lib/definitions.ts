@@ -4,10 +4,9 @@ export type User = {
     surname: string;
     email: string;
     password: string;
-    university: string;
+    faculty: string;
     description?: string;
     img: string;
-    date: string;
 };
 
 export type Subject = 'Fisica I' 

@@ -9,11 +9,9 @@ const Map = dynamic(() => import('./leafletmap'), {
 });
 
 export default function LeafletMapWrapper({
-  coords,
   studyRooms,
 }: {
-  coords: { lat: number; lng: number };
   studyRooms: StudyRoomRaw[];
 }) {
-  return <Map coords={coords} studyRooms={studyRooms} />;
+  return <Map studyRooms={studyRooms} />;
 }

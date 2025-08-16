@@ -24,7 +24,7 @@ export default async function UserProfile() {
             </h2>
             <p className="text-gray-600">{user.email}</p>
             <p className="text-sm text-gray-700">
-                <strong>Corso:</strong> {user.course}
+                <strong>Corso:</strong> {user.faculty}
             </p>
             {user.description && (
                 <p className="text-sm text-gray-500 italic text-center">{user.description}</p>

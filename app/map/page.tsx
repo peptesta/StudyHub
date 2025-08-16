@@ -43,7 +43,7 @@ export default async function DashboardWithMap(props: {
     return (
         <div className="h-screen bg-gray-50 flex">
             <Suspense fallback={<MapSkeleton/>}>
-                <Map coords={coords} studyRooms={studyRooms}/>
+                <Map studyRooms={studyRooms}/>
             </Suspense>
         </div>
     );
