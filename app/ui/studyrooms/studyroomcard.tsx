@@ -5,7 +5,7 @@ import { ReviewsStudyRoom } from "./buttons";
 
 export function StudyRoomCard({ room }: { room: StudyRoomRaw }) {
   return (
-    <div className="bg-white rounded-lg shadow max-h-[300px] min-h-[300px] overflow-hidden flex flex-col relative">
+    <div className="bg-white rounded-lg shadow w-full h-full overflow-hidden flex flex-col relative">
       <div className="flex justify-between items-center p-2 bg-blue-900">
         <span className="font-semibold text-xl">{room.name}</span>
           <ReviewsStudyRoom studyroomid={room.id} rating={room.rating}/>

@@ -94,7 +94,22 @@ export default function StudyroomForm(props: {authorId: string}) {
 
                     <input type="hidden" name="lat" value={position ? position.lat : ''} />
                     <input type="hidden" name="lng" value={position ? position.lng : ''} />
-                    
+
+                    <input type="hidden" name="wifi" value="true" />
+                    <input type="hidden" name="printers" value="false" />
+                    <input type="hidden" name="tableQuality" value="3" />
+                    <input type="hidden" name="chairQuality" value="4" />
+                    <input type="hidden" name="outlets" value="true" />
+                    <input type="hidden" name="quietness" value="5" />
+                    <input type="hidden" name="capacity" value="10" />
+                    <input type="hidden" name="closeToBars" value="false" />
+                    <input type="hidden" name="closeToWC" value="true" />
+                    <input type="hidden" name="vendingmachine" value="true" />
+                    <input type="hidden" name="AC" value="true" />
+                    <input type="hidden" name="windows" value="true" />
+                    <input type="hidden" name="pmr" value="false" />
+                    <input type="hidden" name="whiteboard" value="true" />  
+                                      
                     {/* Titolo */}
                     <div className="mb-4">
                         <label htmlFor="title" className="mb-2 block text-3xl text-gray-600 font-medium">
@@ -127,29 +142,6 @@ export default function StudyroomForm(props: {authorId: string}) {
                             className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 pr-2 text-md placeholder:text-gray-400 text-gray-600 min-h-24 max-h-48"
                         />
                         <PencilIcon className="absolute left-3 top-4 h-[18px] w-[18px] text-gray-500" />
-                        </div>
-                    </div>
-
-                    {/* Capacità */}
-                    <div className="mb-4">
-                        <div className="relative mt-2 text-black text-md">
-                            <label className='mr-2'>
-                                Capacità: 
-                            </label>
-                            <select required name="capacity" defaultValue="" className='border border-gray-100'>
-                                <option value="" disabled>
-                                    Seleziona un valore
-                                </option>
-                                {Array.from({ length: 5 }, (_, i) => (i + 1) * 10).map((num) => (
-                                    <option key={num} value={num}>
-                                    {num}
-                                    </option>
-                                ))}
-                                <option value="50+">50+</option>
-                                <option value="100+">100+</option>
-                                <option value="200+">200+</option>
-                            </select>
-                            <UploadIcon className="absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
                         </div>
                     </div>
 

@@ -36,7 +36,8 @@ export async function fecthStudyRoomById(id: string) : Promise<StudyRoomRaw | nu
         features: typeof studyRoomRaw[0].features === "string"
           ? JSON.parse(studyRoomRaw[0].features)
           : studyRoomRaw[0].features
-    } as StudyRoomRaw;}
+    } as StudyRoomRaw;
+}
 
 export async function fetchStudyRoomByRaw(room: StudyRoomRaw): Promise<StudyRoom | null> {
 

@@ -44,7 +44,7 @@ export default async function NotesTable({
                     <p className="text-xl font-medium">
                       {note.subject}
                     </p>
-                    <p>{note.description}</p>
+                    <p>{note.tags}</p>
                   </div>
                   <div className="flex justify-end gap-2">
                     <ViewNote noteurl={note.fileurl} />
@@ -65,7 +65,7 @@ export default async function NotesTable({
                   File e titolo
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
-                  Descrizione
+                  Tags
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
                   Corso
@@ -97,13 +97,13 @@ export default async function NotesTable({
                     </div>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3">
-                    {note.description}
+                    {note.tags?.join(', ')}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3">
                     {note.subject}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3">
-                    {note.date}
+                    {new Date(note.date).toLocaleDateString()}                  
                   </td>
                   <td className="whitespace-nowrap py-3 pl-6 pr-3">
                     <div className="flex justify-end items-center gap-3">

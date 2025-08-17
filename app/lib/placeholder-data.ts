@@ -1,5 +1,3 @@
-import { date } from "zod";
-
 export const users = [
   {
     id: '1d9f0a98-b48b-4fc1-b7a2-4a073e22a999',
@@ -7,9 +5,14 @@ export const users = [
     surname: 'Rossi',
     email: 'luca.rossi@studenti.unina.it',
     password: 'password123',
+    university: 'Università di Napoli',
     faculty: 'Ingegneria Informatica',
-    description: 'Appassionato di algoritmi e sicurezza informatica.',
+    bio: 'Appassionato di algoritmi e sicurezza informatica.',
     img: '/users/luca-rossi.png',
+    courses: [
+      "Fisica I",
+      "Fisica II",
+    ],
   },
   {
     id: '2a1f8b2e-02d0-4a70-a9f0-b9cd567c1234',
@@ -17,9 +20,14 @@ export const users = [
     surname: 'Verdi',
     email: 'giulia.verdi@studenti.unina.it',
     password: 'ciao1234',
+    university: 'Università di Milano',
     faculty: 'Matematica',
-    description: 'Interessata alla didattica e all’insegnamento.',
+    bio: 'Interessata alla didattica e all’insegnamento.',
     img: '/users/giulia-verdi.png',
+    courses: [
+      "Matematica I",
+      "Matematica II",
+    ],
   },
 ];
 
@@ -29,10 +37,16 @@ export const notes = [
     authorId: users[0].id,
     title: 'Fondamenti di Informatica',
     subject: 'Fisica I',
-    description: 'Appunti presi durante le lezioni del prof. Esposito.',
+    tags: [
+      'Appunti',
+      'Discorsivo',
+      'Scritti durante il corso',
+      'Contiene esercizi'
+    ],
+    interaction: 9,
     fileurl: '/files/fondamenti-informatica.pdf',
     rating: 2.3,
-    date: '02-04-2025',
+    date: "2025-08-16T12:34:56.789+00:00"
   },
 ];
 

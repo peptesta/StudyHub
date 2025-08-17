@@ -10,8 +10,10 @@ const Map = dynamic(() => import('./leafletmap'), {
 
 export default function LeafletMapWrapper({
   studyRooms,
+  selectedRoom,
 }: {
   studyRooms: StudyRoomRaw[];
+  selectedRoom: StudyRoomRaw | null
 }) {
-  return <Map studyRooms={studyRooms} />;
+  return <Map studyRooms={studyRooms} selectedRoom={selectedRoom}/>;
 }

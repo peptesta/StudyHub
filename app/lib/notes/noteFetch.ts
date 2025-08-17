@@ -11,6 +11,7 @@ export async function fetchLatestNotes() {
     try {
         const data = await sql<Note[]>`
             SELECT * FROM notes
+            ORDER BY date DESC
             LIMIT 10
         `;
         return data;
@@ -58,21 +59,6 @@ export async function fetchNotesPages(query: string) {
     }
 }
 
-export async function fetchNotesPerSubject(subject: string) {
-    try {
-        const data = await sql<Note[]>`
-            SELECT * FROM notes
-            WHERE subject = ${subject}
-            ORDER BY created_at DESC
-            LIMIT 10
-        `;
-        return data;
-    } catch (error) {
-        console.error('Error fetching notes by subject:', error);
-        throw new Error('Failed to fetch notes by subject');
-    }
-}
-
 export async function fetchReviewsOfNoteId(noteId: string): Promise<Review[]> {
   try{
     const data = await sql<Review[]>`
@@ -99,8 +85,7 @@ export async function fetchFilteredNotes(
             WHERE
                 title ILIKE ${`%${query}%`} OR
                 subject ILIKE ${`%${query}%`} OR
-                description ILIKE ${`%${query}%`} OR
-                date ILIKE ${`%${query}%`}
+                ${`%${query}%`} = ANY(tags) 
             ORDER BY date DESC
             LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset} 
         `;

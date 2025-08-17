@@ -13,19 +13,20 @@ const FormSchema = z.object({
   id: z.string(),
   authorId: z.string(),
   title: z.string(),
-  description: z.string(),
   subject: z.string(),
-  date: z.string(),
+  tags: z.array(z.string()).optional(),
+  //file as File,
 });
 
-const CreateNote = FormSchema.omit({ id: true, date: true })
+const CreateNote = FormSchema.omit({ id: true })
  
 export async function createNote(formData: FormData) {
-  const { authorId, title, description, subject } = CreateNote.parse({
+  const { authorId, title, subject, tags } = CreateNote.parse({
     authorId: formData.get('authorId'),
     title: formData.get('title'),
     description: formData.get('description'),
     subject: formData.get('subject'),
+    tags: formData.getAll('tags'),
   });
 
   const file = formData.get('file') as File;
@@ -56,16 +57,10 @@ export async function createNote(formData: FormData) {
 
   const fileurl = publicData.publicUrl;
 
-  const { data, error } = await supabase
-  .storage
-  .from('studyroom')
-  .createSignedUrl(fileurl, 60, {
-  });
-
   // Salva la nota nel database
   await sql`
-    INSERT INTO notes (authorId, title, description, subject, fileurl, date)
-    VALUES (${authorId}, ${title}, ${description}, ${subject}, ${fileurl || ''}, ${date})
+    INSERT INTO notes (authorId, title, subject, tags, fileurl)
+    VALUES (${authorId}, ${title}, ${subject}, ${(tags || [])}, ${fileurl})
   `;
 
   revalidatePath('/notes');
@@ -73,12 +68,12 @@ export async function createNote(formData: FormData) {
 }
 
 
-const UpdateNote = FormSchema.omit({ id: true, date: true});
+const UpdateNote = FormSchema.omit({ id: true });
 
 export async function updateNote(id: string, formData: FormData) {
-  const { title, description, subject } = UpdateNote.parse({
+  const { title, tags, subject } = UpdateNote.parse({
     title: formData.get('title'),
-    description: formData.get('description'),
+    tags: formData.getAll('tags'),
     subject: formData.get('subject'),
   });
 
@@ -86,7 +81,7 @@ export async function updateNote(id: string, formData: FormData) {
   
   await sql`
     UPDATE notes
-    SET title = ${title}, description = ${description}, subject = ${subject}, date = ${date}
+    SET title = ${title}, tags = ${tags || []}, subject = ${subject}, date = ${date}
     WHERE id = ${id}
   `;
  

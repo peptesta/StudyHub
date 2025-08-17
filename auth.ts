@@ -10,7 +10,7 @@ const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
  
 async function getUser(email: string): Promise<User | undefined> {
   try {
-    const user = await sql<User[]>`SELECT id, name, surname, email, password, faculty, description, img
+    const user = await sql<User[]>`SELECT id, name, surname, email, password, university, faculty, bio, img, courses, joinedAt
                                    FROM users 
                                    WHERE email=${email}`;
                                    

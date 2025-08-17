@@ -4,8 +4,9 @@ import ImageGallery from "@/app/ui/imggallery"
 import Link from "next/link";
 import FeaturesRow from "@/app/ui/studyrooms/featurerow";
 import Image from "next/image";
-import JustLeafletMapWrapper from "@/app/ui/justonemapwrapper";
+import LeafletMapWrapper from "@/app/ui/leafletmapwrapper";
 import ReviewViewer from "@/app/ui/studyrooms/reviewviewer";
+import 'leaflet/dist/leaflet.css';
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {
 
@@ -21,6 +22,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
   }
 
   const room = await fetchStudyRoomByRaw(roomRaw)
+  console.log(room)
 
   if(!room){
   <div>
@@ -28,39 +30,6 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
   </div>
   return;
   }
-
-  //Dichiaro una room statica per lavorare quando non ho connessione (non cìè authorId)
-  /*
-  const room = {
-    id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
-    name: 'Sala Studio A',
-    location: 'Piano Terra, Edificio Centrale',
-    lat: 40.851774,
-    lng: 14.268124,
-    img: [
-      '/studyrooms/sala-studio-a-1.jpg',
-      '/studyrooms/sala-studio-a-2.jpg',
-    ],
-    rating: 3.5,
-    features: {
-      "wifi": true,
-      "printers": true,
-      "tableQuality": 5,
-      "chairQuality": 5,
-      "outlets": true,
-      "quietness": 4,
-      "capacity": '10',
-      "closeToBars": true,
-      "closeToWC": true,
-      "AC": true,
-      "windows": false,
-      "pmr": true,
-      "whiteboard": false,
-      "vendingmachine": true
-    },
-    date: '2025-04-01',
-  }
-    */
 
   return (
     <div className="w-[80%] mx-auto bg-gray-50 p-6">
@@ -109,7 +78,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
 
         { /*  Mappa */ }
         <div className="w-full h-100 border-t-4 border-t-blue-900 border-b-4 border-b-blue-900 p-4">
-          <JustLeafletMapWrapper coords={{ lat: room.lat, lng: room.lng }}/>
+          <LeafletMapWrapper studyRooms={[roomRaw]} selectedRoom={null}/>
         </div>
 
         { /*  Recensioni */ }

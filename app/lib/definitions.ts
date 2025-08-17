@@ -1,12 +1,33 @@
+export type UserRaw = {
+    id: string;
+    name: string;
+    surname: string;
+    email: string;
+    password: string;
+    university: string;
+    faculty: string;
+    bio?: string;
+    img: string;
+    courses?: Subject[]; //Nel db diventa un array di text
+    savedStudyrooms: string[]; //Array di id di studyrooms
+    savedNotes: string[]; //Array di id di notes
+    joinedAt: string;
+};
+
 export type User = {
     id: string;
     name: string;
     surname: string;
     email: string;
     password: string;
+    university: string;
     faculty: string;
-    description?: string;
+    bio?: string;
     img: string;
+    courses?: Subject[]; //Nel db diventa un array di text
+    savedStudyrooms: StudyRoom[];
+    savedNotes: Note[];
+    joinedAt: string;
 };
 
 export type Subject = 'Fisica I' 
@@ -18,29 +39,31 @@ export type Subject = 'Fisica I'
     | 'Statistica' 
     | 'Analisi Matematica' 
     | 'Techweb';
-    
+
+export type NoteRaw = {
+    id: string;
+    authorId: string;
+    title: string;
+    subject: Subject;
+    tags?: string[];
+    interaction: number;
+    fileurl: string;
+    rating: number;
+    date: string;
+}
+
 export type Note = {
     id: string;
     authorId: string;
-    subject: Subject;
     title: string;
-    description?: string;
+    subject: Subject;
+    tags?: string[];
+    interaction: number;
     fileurl: string;
     rating?: number;
     reviews: Review[];
     date: string;
 };
-
-export type NoteRaw = {
-    id: string;
-    authorId: string;
-    subject: Subject;
-    title: string;
-    description?: string;
-    fileurl: string;
-    rating: number;
-    date: string;
-}
 
 export type Quiz = {
     id: string;
@@ -100,11 +123,11 @@ export type StudyRoomFeatures = {
     capacity: string;
     closeToBars: boolean;
     closeToWC: boolean;
+    vendingmachine: boolean
     AC: boolean;
     windows: boolean;
     pmr: boolean;
     whiteboard: boolean;
-    vendingmachine: boolean
 };
 
 export type StudyRoomRaw = {
@@ -117,7 +140,6 @@ export type StudyRoomRaw = {
     img?: string[];
     rating: number;
     features: StudyRoomFeatures;
-    date: string;
 }
 
 export type StudyRoom = {
@@ -131,7 +153,6 @@ export type StudyRoom = {
     rating: number;
     reviews?: Review[];
     features: StudyRoomFeatures;
-    date: string
 }
 
 export type Studyroom = {

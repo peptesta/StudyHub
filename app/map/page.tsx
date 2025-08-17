@@ -4,6 +4,8 @@ import Map from '@/app/ui/leafletmapwrapper'
 import { fetchStudyRoomsByCoord } from '@/app/lib/studyrooms/fetch';
 import { Suspense } from 'react';
 import { MapSkeleton } from '../ui/skeletons';
+import Sidebar from "@/app/ui/studyrooms/mapsidebar"
+import MapSidebarWrapper from '../ui/studyrooms/mapsidebarwrapper';
 
 export default async function DashboardWithMap(props: {
     searchParams?: Promise<{
@@ -43,7 +45,7 @@ export default async function DashboardWithMap(props: {
     return (
         <div className="h-screen bg-gray-50 flex">
             <Suspense fallback={<MapSkeleton/>}>
-                <Map studyRooms={studyRooms}/>
+                <MapSidebarWrapper studyRooms={studyRooms}/>
             </Suspense>
         </div>
     );

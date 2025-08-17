@@ -1,23 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { StudyRoomRaw } from '../lib/definitions';
-import { StudyRoomCard } from './studyrooms/studyroomcard';
-import SearchStudyRoom from './studyrooms/searchstudyroom';
-import { CreateStudyRoom } from './studyrooms/buttons';
 import Features from './studyrooms/features';
 
+export default function LeafletMap({ studyRooms, selectedRoom }: { studyRooms: StudyRoomRaw[], selectedRoom: StudyRoomRaw | null }) {
 
-export default function LeafletMap({
-  studyRooms,
-}: {
-  studyRooms: StudyRoomRaw[];
-}) {
-  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
-
-  // Icona standard
   const defaultIcon = new L.Icon({
     iconUrl: '/icons/marker.png',
     iconRetinaUrl: '/icons/marker.png',
@@ -27,7 +17,6 @@ export default function LeafletMap({
     shadowUrl: '',
   });
 
-  // Icona selezionata (esempio: marker rosso)
   const selectedIcon = new L.Icon({
     iconUrl: '/icons/marker-selected.png',
     iconRetinaUrl: '/icons/marker-selected.png',
@@ -37,74 +26,80 @@ export default function LeafletMap({
     shadowUrl: '',
   });
 
-  // Componente per centrare la mappa sulla stanza selezionata
-  function MapCenterer({ position }: { position: [number, number] }) {
-    const map = useMap();
-    useEffect(() => {
-      if (position) {
-        map.flyTo(position, 15, { duration: 1 });
-      }
-    }, [position, map]);
-    return null;
-  }
-
-  const selectedRoom = studyRooms.find((r) => r.id === selectedRoomId);
-
-  const coordsMedie: { lat: number; lng: number } = {
+  const coordsMedie = {
     lat: studyRooms.reduce((sum, room) => sum + room.lat, 0) / studyRooms.length,
     lng: studyRooms.reduce((sum, room) => sum + room.lng, 0) / studyRooms.length,
   };
 
+  // Componente per centrare la mappa con offset
+  function MapShifter({ position }: { position: [number, number] | null }) {
+    const map = useMap();
+    console.log("ciao");
+    useEffect(() => {
+      if (!position) return;
+
+      const offset = L.point(-200, 50);
+      const targetPoint = map.latLngToContainerPoint(position as L.LatLngExpression);
+      const shiftedPoint = targetPoint.add(offset);
+      const shiftedLatLng = map.containerPointToLatLng(shiftedPoint);
+
+      map.flyTo(shiftedLatLng, 15, { duration: 1 });
+    }, [position, map]);
+    return null;
+  }
+
+  // Controllo zoom personalizzato in alto a destra
+function ZoomControl() {
+  const map = useMap();
+  useEffect(() => {
+    map.closePopup();
+    const zoom = L.control.zoom({ position: 'topright' }).addTo(map);
+    // Cleanup corretto: rimuove il controllo quando il componente si smonta
+    return () => {
+      zoom.remove();
+    };
+  }, [map]);
+  return null;
+}
+
   return (
-    <div className="flex h-screen w-full bg-gray-50">
-      {/* Colonna sinistra */}
-      <div className="w-2/5 p-4 overflow-auto">
-        <div className='flex items-center justify-between mb-4'>
-          <SearchStudyRoom placeholder="Cerca per città..." />
-          <CreateStudyRoom />
-        </div>
-        <div className="grid grid-cols-2 gap-4 mt-4">
-          {studyRooms.map((room) => (
-            <div key={room.id} onClick={() => setSelectedRoomId(room.id)} className="cursor-pointer">
-              <StudyRoomCard room={room}/>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="h-full w-full z-1">
+      <MapContainer
+        center={
+          studyRooms.length === 1
+            ? [studyRooms[0].lat, studyRooms[0].lng]
+            : [coordsMedie.lat, coordsMedie.lng]
+        }        
+        zoom={studyRooms.length === 1 ? 18 : 14}
+        style={{ height: '100%', width: '100%' }}
+        zoomControl={false}
+      >
+        <TileLayer
+          attribution="&copy; OpenStreetMap contributors"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
 
-      {/* Colonna destra */}
-      <div className="w-3/5">
-        <MapContainer
-          center={[coordsMedie.lat, coordsMedie.lng]}
-          zoom={15}
-          style={{ height: '100vh', width: '100%' }}
-        >
-          <TileLayer
-            attribution="&copy; OpenStreetMap contributors"
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+        { studyRooms.length > 1 &&
+          <MapShifter position={selectedRoom ? [selectedRoom.lat, selectedRoom.lng] : [coordsMedie.lat, coordsMedie.lng]} />
+        }
+        <ZoomControl />
 
-          <MapCenterer position={[coordsMedie.lat, coordsMedie.lng]} />
-
-          {selectedRoom && <MapCenterer position={[selectedRoom.lat, selectedRoom.lng]} />}
-
-          {studyRooms.map((room) => (
-            <Marker
-              key={room.id}
-              position={[room.lat, room.lng]}
-              icon={room.id === selectedRoomId ? selectedIcon : defaultIcon}
-            >
-              <Popup>
-                <div className="text-sm">
-                  <strong>{room.name}</strong>
-                  <br />
-                  <Features features={room.features}/>
-                </div>
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
-      </div>
+        {studyRooms.map((room) => (
+          <Marker
+            key={room.id}
+            position={[room.lat, room.lng]}
+            icon={selectedRoom?.id === room.id ? selectedIcon : defaultIcon}
+          >
+            <Popup>
+              <div className="text-sm">
+                <strong>{room.name}</strong>
+                <br />
+                <Features features={room.features} />
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
     </div>
   );
 }

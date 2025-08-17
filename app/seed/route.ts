@@ -1,6 +1,17 @@
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
-import { users, notes, quizzes, questions, answers, reviews, studyrooms, tutoringOffers, tutoringRequests, reviewsStudyroom as studyroomreviews } from '../lib/placeholder-data';
+import { 
+    users, 
+    notes, 
+    quizzes, 
+    questions, 
+    answers, 
+    reviews, 
+    studyrooms, 
+    tutoringOffers, 
+    tutoringRequests, 
+    reviewsStudyroom as studyroomreviews 
+} from '../lib/placeholder-data';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -19,9 +30,12 @@ async function seedUsers() {
         surname VARCHAR(100) NOT NULL,
         email TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL,
+        university VARCHAR(100) NOT NULL,
         faculty VARCHAR(100) NOT NULL,
-        description TEXT,
+        bio TEXT,
         img TEXT,
+        courses TEXT[],
+        joinedAt TIMESTAMP WITH TIME ZONE DEFAULT now(),        
         UNIQUE (email)
     );
     `;
@@ -32,10 +46,14 @@ async function seedUsers() {
     users.map(async (user) => {
         const hashedPassword = await bcrypt.hash(user.password, 10);
         return sql`
-        INSERT INTO users (id, name, surname, email, password, faculty, description, img)
+        INSERT INTO users 
+            (id, name, surname, email, 
+            password, university, faculty, 
+            bio, img, courses)
         VALUES (
             ${user.id}, ${user.name}, ${user.surname}, ${user.email},
-            ${hashedPassword}, ${user.faculty}, ${user.description}, ${user.img}
+            ${hashedPassword}, ${user.university}, ${user.faculty}, 
+            ${user.bio}, ${user.img}, ${user.courses}
         )
         ON CONFLICT (id) DO NOTHING;
         `;
@@ -51,13 +69,14 @@ async function seedNotes() {
     await sql`
     CREATE TABLE IF NOT EXISTS notes (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-        authorId UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        authorId UUID REFERENCES users(id) ON DELETE SET NULL,
         title VARCHAR(100) NOT NULL,
         subject VARCHAR(100) NOT NULL,
-        description TEXT,
+        tags TEXT[],
+        interaction INTEGER DEFAULT 0,
         fileurl TEXT NOT NULL,
         rating REAL NOT NULL DEFAULT 0,
-        date TEXT
+        date TIMESTAMP WITH TIME ZONE DEFAULT now()
     );
     `;
 
@@ -65,8 +84,12 @@ async function seedNotes() {
 
     const insertedNotes = await Promise.all(
     notes.map((note) => sql`
-        INSERT INTO notes (id, authorId, title, subject, description, fileurl, rating, date)
-        VALUES (${note.id}, ${note.authorId}, ${note.title}, ${note.subject}, ${note.description}, ${note.fileurl}, ${note.rating}, ${note.date})
+        INSERT INTO notes 
+            (id, authorId, title, subject, tags, interaction, 
+            fileurl, rating, date)
+        VALUES (
+            ${note.id}, ${note.authorId}, ${note.title}, ${note.subject}, ${note.tags}, ${note.interaction}, 
+            ${note.fileurl}, ${note.rating}, ${note.date})
         ON CONFLICT (id) DO NOTHING;
     `)
     );
@@ -183,7 +206,7 @@ async function seedStudyRooms() {
         img TEXT[],
         rating FLOAT NOT NULL DEFAULT 0,
         features JSONB NOT NULL DEFAULT '{}'::jsonb,
-        date TEXT NOT NULL
+        date TIMESTAMP WITH TIME ZONE DEFAULT now()
     );
     `;
 
@@ -199,6 +222,23 @@ async function seedStudyRooms() {
     return insertedStudyRooms;
 }
 
+async function seedSavingsTables(){
+    await sql`
+    CREATE TABLE IF NOT EXISTS user_saved_notes (
+        userId UUID REFERENCES users(id) ON DELETE CASCADE,
+        noteId UUID REFERENCES notes(id) ON DELETE CASCADE,
+        PRIMARY KEY (userId, noteId)
+    );
+    `;
+
+    await sql`
+    CREATE TABLE IF NOT EXISTS user_saved_studyrooms (
+        userId UUID REFERENCES users(id) ON DELETE CASCADE,
+        studyroomId UUID REFERENCES studyrooms(id) ON DELETE CASCADE,
+        PRIMARY KEY (userId, studyroomId)
+    );
+    `;
+}
 
 async function seedTutoringOffers() {
     await sql`
@@ -267,6 +307,7 @@ export async function GET() {
         await seedQuestions();
         await seedAnswers();
         await seedStudyRooms();
+        await seedSavingsTables();
         await seedTutoringOffers();
         await seedTutoringRequests();
         await seedReviews();  //Per ultimo necessariamente
