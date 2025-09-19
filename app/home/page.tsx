@@ -3,27 +3,21 @@ import Image from "next/image";
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800">
-        {/* Hero Section */}
-        <section className="bg-[url('/background.jpg')] bg-cover bg-center text-white py-0 text-center">
-            <div className="flex justify-center">
-                <Image
-                src="/img_home.png"
-                alt="StudyHub Logo"
-                width={200}
-                height={200}
-                />
-            </div>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            La piattaforma pensata per gli studenti universitari per condividere appunti, quiz, recensioni e tutoraggio.
-            </p>
-            <button className="mt-6 px-6 py-3 text-xl bg-green-600 hover:bg-green-700 transition rounded-full text-white font-semibold">
-                Registrati
-            </button>
-            <span className="text-gray-600 p-6 text-lg">oppure</span>
-            <button className="mt-6 px-6 py-3 text-xl bg-blue-600 hover:bg-blue-700 transition rounded-full text-white font-semibold">
-                Accedi
-            </button>
-        </section>
+      <div className="backdrop-blur-md p-6 flex items-center max-w-6xl mx-auto justify-center">
+        <Image
+          width={350}
+          height={350}
+          src="/img_home.png"
+          alt="Logo"
+          className="object-contain mr-6"
+        />
+        <div className="text-2xl text-gray-800">
+          <span className="font-semibold text-3xl text-blue-900">
+            La piattaforma pensata per gli studenti universitari!
+          </span>
+        </div>
+      </div>
+
 
       {/* Funzionalità principali */}
       <section className="py-16 px-6 max-w-6xl mx-auto">

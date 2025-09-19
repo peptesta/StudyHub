@@ -1,22 +1,27 @@
 import 'leaflet/dist/leaflet.css';
 
-import Map from '@/app/ui/leafletmapwrapper'
-import { fetchStudyRoomsByCoord } from '@/app/lib/studyrooms/fetch';
+import { fetchSavedStudyRoomsWithCoords, fetchStudyRoomsByCoord } from '@/app/lib/studyrooms/fetch';
 import { Suspense } from 'react';
 import { MapSkeleton } from '../ui/skeletons';
-import Sidebar from "@/app/ui/studyrooms/mapsidebar"
 import MapSidebarWrapper from '../ui/studyrooms/mapsidebarwrapper';
+import { auth } from '@/auth';
+import { getUser } from '../lib/users/userFetch';
+import { StudyRoomRaw } from '../lib/definitions';
+import { redirect } from 'next/navigation';
 
 export default async function DashboardWithMap(props: {
     searchParams?: Promise<{
         query?: string;
+        saved?: boolean;
     }>;
 }) {
 
+    const session = await auth();
+
     const searchParams = await props.searchParams;
     const query = searchParams?.query || 'Napoli'; // Default query if not provided
+    const saved = searchParams?.saved || false;
     let coords = { lat: 40.851774, lng: 14.268124 }; // Coordinate di Napoli
-
 
     const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
       query
@@ -42,10 +47,25 @@ export default async function DashboardWithMap(props: {
 
     const studyRooms = await fetchStudyRoomsByCoord(coords);
 
+    if(!session?.user){
+        if(saved) redirect('/map')
+    }else{
+        if(session?.user.id){
+            const user = await getUser(session?.user?.id)
+            return(
+                <div className="h-screen bg-gray-50 flex">
+                    <Suspense fallback={<MapSkeleton/>}>
+                        <MapSidebarWrapper studyrooms={studyRooms} userId={session.user.id}/>
+                    </Suspense>
+                </div>
+            )
+        }
+    }
+
     return (
         <div className="h-screen bg-gray-50 flex">
             <Suspense fallback={<MapSkeleton/>}>
-                <MapSidebarWrapper studyRooms={studyRooms}/>
+                <MapSidebarWrapper studyrooms={studyRooms} userId={null}/>
             </Suspense>
         </div>
     );

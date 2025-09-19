@@ -10,8 +10,11 @@ import {
     studyrooms, 
     tutoringOffers, 
     tutoringRequests, 
-    reviewsStudyroom as studyroomreviews 
+    reviewsStudyroom as studyroomreviews, 
+    savedRooms
 } from '../lib/placeholder-data';
+
+import { supabase } from '../lib/supabase';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -210,7 +213,6 @@ async function seedStudyRooms() {
     );
     `;
 
-    studyrooms.map((s) => console.log(s))
     const insertedStudyRooms = await Promise.all(
         studyrooms.map((s) => sql`
             INSERT INTO studyrooms (id, authorId, name, location, lat, lng, img, rating, features, date)
@@ -238,6 +240,15 @@ async function seedSavingsTables(){
         PRIMARY KEY (userId, studyroomId)
     );
     `;
+
+    const insertedSaves = await Promise.all(
+        savedRooms.map((s) => sql`
+            INSERT INTO user_saved_studyrooms (userId, studyroomId)
+            VALUES (${s.userId}, ${s.studyroomId}) 
+        `)
+    );
+
+    return insertedSaves;
 }
 
 async function seedTutoringOffers() {
@@ -296,6 +307,10 @@ async function resetDatabase() {
     notes,
     users
     CASCADE;`;
+
+    await clearStorage('notes');
+    await clearStorage('profilepics');
+    await clearStorage('studyrooms');
 }
 
 export async function GET() {
@@ -307,7 +322,7 @@ export async function GET() {
         await seedQuestions();
         await seedAnswers();
         await seedStudyRooms();
-        await seedSavingsTables();
+        //await seedSavingsTables();
         await seedTutoringOffers();
         await seedTutoringRequests();
         await seedReviews();  //Per ultimo necessariamente
@@ -317,4 +332,32 @@ export async function GET() {
     } catch (error) {
         return Response.json({ error }, { status: 500 });
     }
+}
+
+async function clearStorage(bucketName: string) {
+  // Lista tutti i file nel bucket
+  const { data: files, error } = await supabase.storage
+    .from(bucketName)
+    .list('', { limit: 1000, offset: 0 }); // lista tutti i file (modifica limit se tanti file)
+
+  if (error) {
+    console.error('Errore nel listare i file:', error);
+    return;
+  }
+
+  if (!files || files.length === 0) {
+    console.log('Nessun file da cancellare.');
+    return;
+  }
+
+  // Rimuovi tutti i file
+  const { error: deleteError } = await supabase.storage
+    .from(bucketName)
+    .remove(files.map(f => f.name));
+
+  if (deleteError) {
+    console.error('Errore nel cancellare i file:', deleteError);
+  } else {
+    console.log(`Cancellati ${files.length} file dal bucket ${bucketName}.`);
+  }
 }

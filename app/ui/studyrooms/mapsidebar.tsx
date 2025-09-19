@@ -2,15 +2,21 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight, PlusIcon, ChevronLeft } from "lucide-react";
+import { X, ChevronRight, PlusIcon, ChevronLeft, BookMarkedIcon } from "lucide-react";
 import Search from "./searchstudyroom";
 import { StudyRoomRaw } from "@/app/lib/definitions";
 import StudyroomsViewer from "./studyroomsviewer";
 import Link from "next/link";
 
-export default function Sidebar(props: { studyRooms: StudyRoomRaw[], onSelectRoom: (room: StudyRoomRaw) => void,  selectedRoom: StudyRoomRaw | null}) {
+export default function Sidebar(props: { 
+    studyRooms: StudyRoomRaw[], 
+    onSelectRoom: (room: StudyRoomRaw | null) => void,  
+    selectedRoom: StudyRoomRaw | null,
+  }) 
+  {
   const { studyRooms, onSelectRoom, selectedRoom } = props;
   const [open, setOpen] = useState(true);
+  const [showSaved, setShowSaved] = useState(false)
 
   // Blocca lo scroll del body e dell'html quando sidebar è aperta
   useEffect(() => {
@@ -48,6 +54,7 @@ export default function Sidebar(props: { studyRooms: StudyRoomRaw[], onSelectRoo
               transition={{ duration: 0.4, ease: "easeInOut" }}
               className="fixed left-0 h-screen w-[25%] bg-gray-50 shadow-lg z-[98] p-4 flex flex-col"
             >
+
               {/* Pulsante chiusura */}
               <button
                 onClick={() => setOpen(false)}
@@ -66,7 +73,7 @@ export default function Sidebar(props: { studyRooms: StudyRoomRaw[], onSelectRoo
 
         {/* Bottone per aprire sidebar o azioni rapide */}
         <div
-          className={`absolute top-1/2 left-4 -translate-y-1/2 flex flex-col gap-2 p-2 bg-white/80 rounded-xl z-[9999] transition-all duration-300 ${
+          className={`absolute top-1/2 left-8 -translate-y-1/2 flex flex-col gap-2 p-2 bg-white/80 rounded-xl z-[9999] transition-all duration-300 ${
             open
               ? "left-[25%] -translate-x-0" // quando aperta, sposta a destra della sidebar
               : "left-4 -translate-x-1/2"   // quando chiusa, lato sinistro
@@ -81,10 +88,17 @@ export default function Sidebar(props: { studyRooms: StudyRoomRaw[], onSelectRoo
           </button>
 
           {/* Bottone crea */}
-          <button className="bg-blue-900 text-white p-2 rounded-4xl shadow hover:bg-blue-700">
+          <button id='crea' className="bg-blue-900 text-white p-2 rounded-4xl shadow hover:bg-blue-700">
             <Link href={`studyrooms/create`}>
               <PlusIcon size={32} />
             </Link>
+          </button>
+
+          <button 
+            className="bg-blue-900 text-white p-2 rounded-4xl shadow hover:bg-blue-700"
+            onClick={() => { setShowSaved(!showSaved); setOpen(true); }}
+          >
+            <BookMarkedIcon size={32} />
           </button>
         </div>
       </div>

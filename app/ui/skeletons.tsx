@@ -114,12 +114,12 @@ export function TableRowSkeleton() {
 
 export function MapSkeleton() {
   // Skeleton per la colonna sinistra (lista stanze)
-  const skeletonCards = Array(6).fill(null);
+  const skeletonCards = Array(3).fill(null);
 
   return (
     <div className="flex h-screen w-full bg-gray-50 animate-pulse">
       {/* Colonna sinistra */}
-      <div className="w-2/5 p-4 space-y-4">
+      <div className="w-[25%] p-4 space-y-4">
         <div className="flex items-center justify-between mb-4">
           <div className="h-10 w-2/3 bg-gray-300 rounded"></div> {/* search input placeholder */}
           <div className="h-10 w-20 bg-gray-300 rounded"></div> {/* create button placeholder */}
@@ -130,11 +130,6 @@ export function MapSkeleton() {
             <div key={i} className="h-48 bg-gray-300 rounded-lg"></div>
           ))}
         </div>
-      </div>
-
-      {/* Colonna destra */}
-      <div className="w-3/5 p-4 flex items-center justify-center">
-        <div className="h-full w-full bg-gray-300 rounded animate-pulse"></div> {/* placeholder mappa */}
       </div>
     </div>
   );

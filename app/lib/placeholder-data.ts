@@ -8,11 +8,13 @@ export const users = [
     university: 'Università di Napoli',
     faculty: 'Ingegneria Informatica',
     bio: 'Appassionato di algoritmi e sicurezza informatica.',
-    img: '/users/luca-rossi.png',
+    img: '/user/no_img.png',
     courses: [
       "Fisica I",
       "Fisica II",
     ],
+    savedStudyrooms: [],
+    savedNotes: []
   },
   {
     id: '2a1f8b2e-02d0-4a70-a9f0-b9cd567c1234',
@@ -214,6 +216,17 @@ export const studyrooms = [
     date: '2025-05-02',
   },
 ];
+
+export const savedRooms = [
+  {
+    userId: users[0].id,
+    studyroomId: studyrooms[0].id
+  },
+    {
+    userId: users[1].id,
+    studyroomId: studyrooms[3].id
+  },
+]
 
 export const reviewsStudyroom = [
   {

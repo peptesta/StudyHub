@@ -6,7 +6,7 @@ import L from 'leaflet';
 import { StudyRoomRaw } from '../lib/definitions';
 import Features from './studyrooms/features';
 
-export default function LeafletMap({ studyRooms, selectedRoom }: { studyRooms: StudyRoomRaw[], selectedRoom: StudyRoomRaw | null }) {
+export default function LeafletMap({ studyRooms, selectedRoom }: { studyRooms: StudyRoomRaw[] | [], selectedRoom: StudyRoomRaw | null }) {
 
   const defaultIcon = new L.Icon({
     iconUrl: '/icons/marker.png',
@@ -33,34 +33,40 @@ export default function LeafletMap({ studyRooms, selectedRoom }: { studyRooms: S
 
   // Componente per centrare la mappa con offset
   function MapShifter({ position }: { position: [number, number] | null }) {
+
+    if(studyRooms.length === 0) {console.log('ciao'); return [41,14]}
+    
     const map = useMap();
-    console.log("ciao");
     useEffect(() => {
       if (!position) return;
 
-      const offset = L.point(-200, 50);
+      const offset = studyRooms.length === 1 ? L.point(0,0) : L.point(-200, 50);
       const targetPoint = map.latLngToContainerPoint(position as L.LatLngExpression);
       const shiftedPoint = targetPoint.add(offset);
       const shiftedLatLng = map.containerPointToLatLng(shiftedPoint);
 
-      map.flyTo(shiftedLatLng, 15, { duration: 1 });
+      map.flyTo(shiftedLatLng , 15, { duration: 1 });
     }, [position, map]);
     return null;
   }
 
   // Controllo zoom personalizzato in alto a destra
-function ZoomControl() {
-  const map = useMap();
-  useEffect(() => {
-    map.closePopup();
-    const zoom = L.control.zoom({ position: 'topright' }).addTo(map);
-    // Cleanup corretto: rimuove il controllo quando il componente si smonta
-    return () => {
-      zoom.remove();
-    };
-  }, [map]);
-  return null;
-}
+  function ZoomControl() {
+    const map = useMap();
+    useEffect(() => {
+      map.closePopup();
+      const zoom = L.control.zoom({ position: 'topright' }).addTo(map);
+      // Cleanup corretto: rimuove il controllo quando il componente si smonta
+      return () => {
+        zoom.remove();
+      };
+    }, [map]);
+    return null;
+  }
+
+  function getZoom(){
+    return 15;
+  }
 
   return (
     <div className="h-full w-full z-1">
@@ -70,7 +76,7 @@ function ZoomControl() {
             ? [studyRooms[0].lat, studyRooms[0].lng]
             : [coordsMedie.lat, coordsMedie.lng]
         }        
-        zoom={studyRooms.length === 1 ? 18 : 14}
+        zoom={getZoom()}
         style={{ height: '100%', width: '100%' }}
         zoomControl={false}
       >
@@ -78,10 +84,8 @@ function ZoomControl() {
           attribution="&copy; OpenStreetMap contributors"
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-
-        { studyRooms.length > 1 &&
-          <MapShifter position={selectedRoom ? [selectedRoom.lat, selectedRoom.lng] : [coordsMedie.lat, coordsMedie.lng]} />
-        }
+  
+        <MapShifter position={selectedRoom ? [selectedRoom.lat, selectedRoom.lng] : [coordsMedie.lat, coordsMedie.lng]} />
         <ZoomControl />
 
         {studyRooms.map((room) => (

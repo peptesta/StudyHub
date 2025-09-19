@@ -12,7 +12,7 @@ export default function RootLayout({
             <Search placeholder="Cerca per città..." />
         </div>
 
-        <div className="w-full">
+        <div className="w-full overflow-hidden">
             {children}
         </div>
     </div>

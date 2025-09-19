@@ -3,14 +3,12 @@ export type UserRaw = {
     name: string;
     surname: string;
     email: string;
-    password: string;
+    password?: string;
     university: string;
     faculty: string;
     bio?: string;
     img: string;
     courses?: Subject[]; //Nel db diventa un array di text
-    savedStudyrooms: string[]; //Array di id di studyrooms
-    savedNotes: string[]; //Array di id di notes
     joinedAt: string;
 };
 
@@ -25,8 +23,8 @@ export type User = {
     bio?: string;
     img: string;
     courses?: Subject[]; //Nel db diventa un array di text
-    savedStudyrooms: StudyRoom[];
-    savedNotes: Note[];
+    savedStudyrooms: StudyRoomRaw[];
+    savedNotes: NoteRaw[];
     joinedAt: string;
 };
 

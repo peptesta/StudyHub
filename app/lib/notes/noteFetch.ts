@@ -52,7 +52,7 @@ export async function fetchNotesPages(query: string) {
             SELECT COUNT(*) as count FROM notes
             WHERE title ILIKE ${`%${query}%`}
         `;
-        return Math.ceil(data[0].count / ITEMS_PER_PAGE); 
+        return Math.ceil(data[0].count / ITEMS_PER_PAGE) === 0 ? 1 : Math.ceil(data[0].count / ITEMS_PER_PAGE); 
     } catch (error) {
         console.error('Error fetching notes pages:', error);
         throw new Error('Failed to fetch notes pages');
@@ -95,4 +95,36 @@ export async function fetchFilteredNotes(
         console.error("Error fetching filtered notes: ", error);
         throw new Error('Failed to fetch filtered notes');
     }
+}
+
+export async function fetchSavedNotesId(userId: string): Promise<string[] | []>{
+    const result = await sql<{ notesid: string }[]>`
+    SELECT noteId
+    FROM user_saved_notes
+    WHERE userId = ${userId}
+  `;
+
+  // Postgres converte automaticamente i nomi in lowercase se non usi le virgolette
+  return result.map(row => row.notesid);
+}
+
+export async function fetchSavedNotes(userId: string): Promise<NoteRaw[] | []> {
+  // Prendi gli ID salvati
+  const notesid = await fetchSavedNotesId(userId);
+
+  if (notesid.length === 0) return [];
+
+  // Per ogni ID, recupera la studyroom e mettila in un array
+  const savedNotes: NoteRaw[] = await Promise.all(
+    notesid.map(async (noteid) => {
+      const result = await sql<NoteRaw[]>`
+        SELECT *
+        FROM studyrooms
+        WHERE id = ${noteid}
+      `;
+      return result[0]; // prende il primo record, perché id è unico
+    })
+  );
+
+  return savedNotes;
 }
