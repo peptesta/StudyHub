@@ -1,12 +1,10 @@
 import 'leaflet/dist/leaflet.css';
 
-import { fetchSavedStudyRoomsWithCoords, fetchStudyRoomsByCoord } from '@/app/lib/studyrooms/fetch';
+import { fetchStudyRoomsByCoord } from '@/app/lib/studyrooms/fetch';
 import { Suspense } from 'react';
 import { MapSkeleton } from '../ui/skeletons';
 import MapSidebarWrapper from '../ui/studyrooms/mapsidebarwrapper';
 import { auth } from '@/auth';
-import { getUser } from '../lib/users/userFetch';
-import { StudyRoomRaw } from '../lib/definitions';
 import { redirect } from 'next/navigation';
 
 export default async function DashboardWithMap(props: {
@@ -51,7 +49,6 @@ export default async function DashboardWithMap(props: {
         if(saved) redirect('/map')
     }else{
         if(session?.user.id){
-            const user = await getUser(session?.user?.id)
             return(
                 <div className="h-screen bg-gray-50 flex">
                     <Suspense fallback={<MapSkeleton/>}>

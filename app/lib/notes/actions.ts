@@ -35,9 +35,6 @@ export async function createNote(formData: FormData) {
     throw new Error('Nessun file caricato');
   }
 
-  // Imposta la data corrente come data della nota
-  const date = new Date().toISOString().split('T')[0];
-
   // Carica il file su Supabase
   const fileName = `${Date.now()}-${file.name}`;
 

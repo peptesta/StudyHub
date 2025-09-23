@@ -148,7 +148,7 @@ export default function StudyroomForm(props: {authorId: string}) {
                     {/* Location */}
                     <div className="mb-4">
                         <label htmlFor="description" className="mb-2 block text-xl text-gray-600 font-medium">
-                            Informazioni addizionali sull'ubicazione
+                            Informazioni addizionali sull&apos;ubicazione
                         </label>
                         <div className="relative mt-2">
                         <input

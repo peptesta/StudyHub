@@ -5,16 +5,6 @@ import Banner from "@/app/ui/banner";
 import { urban } from '@/app/ui/fonts';
 import Footer from "@/app/ui/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "StudyHub",
   description: "La piattaforma pensata per gli studenti universitari!",

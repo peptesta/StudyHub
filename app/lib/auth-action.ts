@@ -49,9 +49,6 @@ export async function register(
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Imposta la data corrente come data della nota
-    const date = new Date().toISOString().split('T')[0];
-
     // Carica il file su Supabase
     const fileName = `${Date.now()}-${file.name}`;
 
@@ -84,11 +81,7 @@ export async function register(
     });
 
     return undefined;
-  } catch (error: any) {
-    if (error?.code === '23505') {
-      // PostgreSQL unique_violation (email already used)
-      return 'Email is already registered.';
-    }
+  } catch (error) {
 
     console.error(error);
     return 'Something went wrong. Please try again.';

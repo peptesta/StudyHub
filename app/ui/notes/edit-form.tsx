@@ -19,15 +19,6 @@ export default function EditNoteForm({ note }: { note: NoteRaw }) {
                 required
             />
 
-            <label className="block mb-2 text-gray-700">Descrizione</label>
-            <textarea
-            name="content"
-            defaultValue={note.description}
-            rows={5}
-            className="w-full min-h-24 mb-4 text-gray-400 p-2 border rounded"
-            required
-            />
-
             <label className="block mb-2 text-gray-700">Materia</label>
             <input
             type="text"

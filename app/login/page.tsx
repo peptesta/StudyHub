@@ -20,14 +20,15 @@ export default function LoginPage() {
           <LoginForm />
         </Suspense>
         <div className='bg-white rounded text-blue-900 p-4 text-md'>
-          <div className='flex justify-center'>Don't have an account?</div>
-          <div className='flex justify-center'>
-            <Link
-            href={`/register`}
-            className='hover:underline'
-            >
-              Sign up
-            </Link></div>
+          <div className='flex justify-center'>Don&apos;t have an account?</div>
+            <div className='flex justify-center'>
+              <Link
+              href={`/register`}
+              className='hover:underline'
+              >
+                Sign up
+              </Link>
+            </div>
         </div>
       </div>
     </main>

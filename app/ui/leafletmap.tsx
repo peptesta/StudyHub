@@ -31,22 +31,22 @@ export default function LeafletMap({ studyRooms, selectedRoom }: { studyRooms: S
     lng: studyRooms.reduce((sum, room) => sum + room.lng, 0) / studyRooms.length,
   };
 
-  // Componente per centrare la mappa con offset
+  // Funzione per centrare la mappa con offset
   function MapShifter({ position }: { position: [number, number] | null }) {
-
-    if(studyRooms.length === 0) {console.log('ciao'); return [41,14]}
-    
     const map = useMap();
-    useEffect(() => {
-      if (!position) return;
 
-      const offset = studyRooms.length === 1 ? L.point(0,0) : L.point(-200, 50);
+    useEffect(() => {
+      // Se non ci sono stanze o la posizione è null, esci senza fare nulla
+      if (!position || studyRooms.length === 0) return;
+
+      const offset = studyRooms.length === 1 ? L.point(0, 0) : L.point(-200, 50);
       const targetPoint = map.latLngToContainerPoint(position as L.LatLngExpression);
       const shiftedPoint = targetPoint.add(offset);
       const shiftedLatLng = map.containerPointToLatLng(shiftedPoint);
 
-      map.flyTo(shiftedLatLng , 15, { duration: 1 });
+      map.flyTo(shiftedLatLng, 15, { duration: 1 });
     }, [position, map]);
+
     return null;
   }
 
