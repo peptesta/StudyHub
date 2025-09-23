@@ -91,6 +91,11 @@ export async function createStudyRoom(formData: FormData) {
         INSERT INTO studyrooms (name, authorId, location, lat, lng, img, features)
         VALUES (${name}, ${authorId}, ${location || ''}, ${lat}, ${lng}, ${imgUrls}, ${JSON.stringify(features)})
     `;
+
+    console.log('Studio room created:', name);
+    console.log('Features:', features);
+    console.log('Images:', imgUrls);
+    console.log('Location:', location, lat, lng);
     
     revalidatePath('/map');
     redirect('/map');

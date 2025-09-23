@@ -19,7 +19,7 @@ export async function fetchStudyRoomsByCoord(coords: { lat: number; lng: number 
     AND lng BETWEEN ${lngMin} AND ${lngMax}
   `;
 
-  return studyRoomsRaw;
+  return studyRoomsRaw === undefined ? [] : studyRoomsRaw;
 }
 
 export async function fecthStudyRoomById(id: string) : Promise<StudyRoomRaw | null> {

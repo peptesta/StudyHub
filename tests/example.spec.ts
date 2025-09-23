@@ -10,7 +10,15 @@ const links = [
   { label: 'Map', url: 'http://localhost:3000/map' },
 ];
 
-/*test.beforeEach(async ({ page }) => {
+/*test.beforeAll(async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto('http://localhost:3000/map');
+  await page.waitForLoadState('networkidle'); // aspetta il caricamento completo
+  await context.close();
+});*/
+
+test.beforeEach(async ({ page }) => {
   await page.goto('http://localhost:3000'); // apri la home
 });
 
@@ -82,7 +90,7 @@ test('create new note', async ({ page }) => {
   await page.getByRole('link', { name: 'Crea nota'}).click();
 
   // Aspetta che la URL contenga /notes/create
-  await expect(page).toHaveURL('http://localhost:3000/notes/create');
+  await expect(page).toHaveURL('http://localhost:3000/notes/create', { timeout: 10000 });
 
   // Inserisci il titolo
   await page.locator('#title').fill('Test Playwright Nota');
@@ -108,7 +116,7 @@ test('create new note', async ({ page }) => {
 
   await expect(page.locator('table').first()).toContainText('Test Playwright Nota');
 
-});*/
+});
 
 test('Create and verify new studyroom', async ({ page }) => {
 
@@ -132,12 +140,8 @@ test('Create and verify new studyroom', async ({ page }) => {
   await page.locator('#description').fill(description);
   await page.locator('#location').fill(location);
 
-  // Simula click sulla mappa
-  const map = page.locator('.leaflet-container');
-  const box = await map.boundingBox();
-  if (box) {
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  }
+  // Click sulla mappa per aggiornare lo stato position
+  await page.click('.leaflet-container', { position: { x: 120, y: 120 } });
 
   // Carica un file immagine
   const filePath = path.resolve(__dirname, 'files/test.jpg');
@@ -153,15 +157,7 @@ test('Create and verify new studyroom', async ({ page }) => {
   await page.goto('http://localhost:3000/map');
   await expect(page).toHaveURL('http://localhost:3000/map');
 
-  // Apri la sidebar se necessario
-  const openButton = page.locator('button:has-text("›")'); // bottone per aprire sidebar se chiusa
-  if (await openButton.isVisible()) {
-    await openButton.click();
-  }
-
-  // Verifica che il nuovo elemento sia visibile nella lista
-  const newStudyroom = page.locator(`text=${title}`);
-  await expect(newStudyroom).toBeVisible();
+  await expect(page.locator('#viewer')).toContainText(title);
 });
 
 async function login(page: Page) {

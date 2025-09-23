@@ -89,11 +89,11 @@ export default function StudyroomForm(props: {authorId: string}) {
             <form action={createStudyRoom}>
                 <div className="rounded-md">
 
-                    {/* Nascondo l'authorid */}
+                    {/* Nascondo l'authorid e i info addizionali*/}
                     <input type="hidden" name="authorId" value={authorId!} />
 
-                    <input type="hidden" name="lat" value={position ? position.lat : ''} />
-                    <input type="hidden" name="lng" value={position ? position.lng : ''} />
+                    <input id='lat' type="hidden" name="lat" value={position ? position.lat : ''} />
+                    <input id='lng' type="hidden" name="lng" value={position ? position.lng : ''} />
 
                     <input type="hidden" name="wifi" value="true" />
                     <input type="hidden" name="printers" value="false" />

@@ -39,7 +39,7 @@ export default function Sidebar(props: {
 
   return (
     <>
-      <div className="absolute top-0 left-0 w-[20%] p-4 z-[99]">
+      <div className="absolute top-0 left-0 w-[20%] p-4 z-[99] mb-8">
         <Search placeholder="Cerca per città..." />
       </div>
 
@@ -64,7 +64,7 @@ export default function Sidebar(props: {
               </button>
 
               {/* Contenuto nella sidebar */}
-              <div className="mt-4 overflow-y-auto flex-1 text-black">
+              <div id='viewer' className="mt-2 mb-14 overflow-y-auto flex-1 text-black">
                 <StudyroomsViewer studyrooms={studyRooms} onSelectRoom={onSelectRoom} selectedRoom={selectedRoom}/>
               </div>
             </motion.div>
