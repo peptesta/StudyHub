@@ -39,7 +39,7 @@ test.describe('Banner navigation', () => {
       await expect(page).toHaveURL(link.url);
 
       // Torna alla home per il prossimo test
-      await page.goto('http://localhost:3000');
+      //await page.goto('http://localhost:3000');
     });
   }
 });
@@ -168,7 +168,7 @@ async function login(page: Page) {
   await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill(user.password);
 
-  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.getByRole('button', { name: 'Login' }).click();
 
   await expect(page).toHaveURL('http://localhost:3000/home', { timeout: 10000 });
 }
