@@ -1,3 +1,5 @@
+'use server';
+
 import bcrypt from 'bcryptjs';
 import postgres from 'postgres';
 import { 
@@ -15,6 +17,7 @@ import {
 } from '../lib/placeholder-data';
 
 import { supabase } from '../lib/supabase';
+import { signOut } from '@/auth';
 
 // This file seeds the database with initial data for users, appunti, quiz, domande, risposte, recensioni, tutoringOffers, and tutoringRequests.
 // If false it will just create the tables and not insert any data.
@@ -315,6 +318,8 @@ async function resetDatabase() {
 
 export async function GET() {
     try {
+        // Sign out any existing user to avoid conflicts
+        //await signOut({ redirectTo: '/' });
         await resetDatabase();
         await seedUsers();
         await seedNotes();

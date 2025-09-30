@@ -4,11 +4,22 @@ import { useActionState } from 'react';
 import { register } from '../lib/auth-action';
 import Image from 'next/image';
 
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+
 export default function RegisterForm() {
   const [errorMessage, formAction, isPending] = useActionState<string | undefined, FormData>(
     register,
     undefined
   );
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isPending) {
+      router.push('/home');
+    }
+  }, [errorMessage, isPending, router]);
 
   return (
     <form
@@ -16,6 +27,9 @@ export default function RegisterForm() {
       className="space-y-4 bg-white text-black p-6 rounded shadow-md"
     >
       <h1 className="text-2xl font-semibold mb-4">Registrazione</h1>
+
+      { /* Nascondo il campo descrizione per ora */ }
+      <input type="hidden" name="bio" value="Nessuna bio" />
 
       {/* Upload immagine profilo */}
       <div className="flex items-center gap-3">

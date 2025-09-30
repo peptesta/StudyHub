@@ -37,7 +37,8 @@ export async function register(
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
   const faculty = formData.get('faculty') as string;
-  const description = formData.get('description') as string | undefined;
+  const university = formData.get('university') as string;
+  const bio = formData.get('bio') as string | undefined;
   const file = formData.get('img') as File;
 
   console.log(formData)
@@ -69,15 +70,15 @@ export async function register(
     const fileurl = publicData.publicUrl;
 
     await sql`
-        INSERT INTO users (name, surname, email, password, faculty, description, img)
-        VALUES (${name}, ${surname}, ${email}, ${hashedPassword}, ${faculty}, ${description || ''}, ${fileurl})
+        INSERT INTO users (name, surname, email, password, university, faculty, bio, img)
+        VALUES (${name}, ${surname}, ${email}, ${hashedPassword}, ${university}, ${faculty}, ${bio || ''}, ${fileurl})
       `;
 
     // Auto-login after registration
     await signIn('credentials', {
       email,
       password,
-      redirectTo: '/home',
+      redirect: false,
     });
 
     return undefined;
