@@ -178,7 +178,7 @@ export default function StudyroomForm(props: {authorId: string}) {
                             htmlFor="file"
                             className="mb-2 block text-xl text-gray-600 font-medium"
                             >
-                            Carica fino a 5 immagini
+                            Carica fino a 2 mb
                         </label>
                         <div className="relative mt-2">
                             <input

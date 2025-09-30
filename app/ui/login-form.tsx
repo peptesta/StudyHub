@@ -71,7 +71,7 @@ export default function LoginForm() {
         className="mt-4 w-full flex items-center justify-center gap-2 rounded-md bg-blue-900 px-4 py-2 text-white hover:bg-blue-800 transition-colors disabled:opacity-50"
         aria-disabled={isPending}
         >
-        Log in <ArrowRightIcon className="h-5 w-5 text-white" />
+          { isPending ? 'Login in corso...' : 'Login'} <ArrowRightIcon className="h-5 w-5 text-white" />
         </button>
         <div
           className="flex h-8 items-end space-x-1"
